@@ -110,7 +110,7 @@ window.RITAM_CONFIG = {
 
   // 7. Browser Speed Cache Settings (Stale-While-Revalidate)
   CACHE: {
-    prefix: 'ritam_v2_',
+    prefix: 'ritam_v3_',
     catalogTtlMs: 5 * 60 * 1000 // 5 minutes
   }
 };
