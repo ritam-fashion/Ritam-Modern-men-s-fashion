@@ -22,7 +22,7 @@
       "secondaryCtaLink": "shop.html?tag=New+Arrival",
       "desktopImage": "",
       "mobileImage": "https://lh3.googleusercontent.com/d/1foXCvz-lPs1RcIdpUSkpA_yJynsjaBwB",
-      "bgGradient": "linear-gradient(120deg, #1F2233 0%, #282C3F 55%, #3D2B3D 100%)",
+      "bgGradient": "linear-gradient(120deg, #1F2233 0%, #282C3F 10%, #3D2B3D 100%)",
       "theme": "dark"
     },
     {
