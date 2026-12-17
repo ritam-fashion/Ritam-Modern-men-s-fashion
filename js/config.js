@@ -12,7 +12,7 @@ window.RITAM_CONFIG = {
     sanskrit: 'ऋतम्',
     meaning: 'Cosmic Order',
     tagline: 'The Art of Modern Menswear',
-    logoPath: 'assets/logo.svg', // Optional: agar file upload na ho to text logo dikhega
+    logoPath: 'assets/logo.svgs', // Optional: agar file upload na ho to text logo dikhega
     siteUrl: 'https://ritam-fashion.github.io/Ritam/', // Exact GitHub Pages URL (baad me update kar sakte hain)
     whatsappNumber: '917056078054',
     supportPhoneDisplay: '+91 70560 78054',
