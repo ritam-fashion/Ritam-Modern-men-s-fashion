@@ -259,9 +259,64 @@
     });
   }
 
+    // --------------------------------------------------------------------------
+  // 3. MYNTRA-STYLE MULTI-COLUMN FOOTER (WITH OFFICIAL SOCIAL LOGOS)
   // --------------------------------------------------------------------------
-  // 3. MULTI-COLUMN FOOTER (SCALABLE SOCIAL LINKS)
-  // --------------------------------------------------------------------------
+
+  function getSocialLogoSvg(name) {
+    const key = String(name || '').toLowerCase();
+    if (key.includes('insta')) {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="ritam-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FEDA75"/>
+            <stop offset="28%" stop-color="#FA7E1E"/>
+            <stop offset="56%" stop-color="#D62976"/>
+            <stop offset="82%" stop-color="#962FBF"/>
+            <stop offset="100%" stop-color="#4F5BD5"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#ritam-ig-grad)"/>
+        <rect x="6" y="6" width="12" height="12" rx="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="2.9" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <circle cx="15.6" cy="8.4" r="0.95" fill="#FFFFFF"/>
+      </svg>`;
+    }
+    if (key.includes('you')) {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="4.5" width="21" height="15" rx="4.2" fill="#FF0000"/>
+        <polygon points="10,8.7 16,12 10,15.3" fill="#FFFFFF"/>
+      </svg>`;
+    }
+    if (key.includes('whats')) {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#25D366" d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.5-1.4A9.8 9.8 0 1 0 12 2z"/>
+        <path fill="#FFFFFF" d="M16.7 14.2c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z"/>
+      </svg>`;
+    }
+    if (key.includes('pin')) {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#E60023"/>
+        <path fill="#FFFFFF" d="M12.3 6.2c-3.3 0-5 2.3-5 4.3 0 1.2.5 2.2 1.4 2.6.2.1.3 0 .3-.2l.2-.8c0-.1 0-.2-.1-.3-.3-.3-.4-.8-.4-1.3 0-1.6 1.2-3 3.2-3 1.7 0 2.7 1.1 2.7 2.5 0 1.9-.9 3.4-2.1 3.4-.7 0-1.2-.6-1-1.3.2-.8.6-1.7.6-2.3 0-.5-.3-1-.9-1-.7 0-1.2.7-1.2 1.7 0 .6.2 1 .2 1l-.8 3.5c-.2 1-.1 2.3 0 2.4h.2c.1-.2 1-1.3 1.2-2.2l.4-1.6c.3.5 1.1.9 1.9.9 2.5 0 4.2-2.3 4.2-5.3 0-2.3-1.9-4.1-4.8-4.1z"/>
+      </svg>`;
+    }
+    if (key.includes('face')) {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#1877F2"/>
+        <path fill="#FFFFFF" d="M13.4 21.9V13.8h2.7l.4-3.1h-3.1V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.5v3.1h2.7v8.1c.6.1 1.2.1 1.8.1s1 0 1.4-.1z"/>
+      </svg>`;
+    }
+    if (key.includes('x') || key.includes('twit')) {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#111111"/>
+        <path fill="#FFFFFF" d="M15.6 7h1.8l-3.9 4.5L18 17h-3.6l-2.8-3.7L8.4 17H6.6l4.2-4.8L6.4 7H10l2.5 3.3L15.6 7zm-.6 9h1L9.5 8H8.4l6.6 8z"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>
+    </svg>`;
+  }
 
   function renderFooter(mountEl) {
     const socials = (CFG.SOCIAL_LINKS || []).filter((s) => s.active && s.url);
@@ -271,28 +326,15 @@
       <footer class="site-footer">
         <div class="container">
           <div class="footer-grid">
-            <div>
-              <div class="footer-heading">${escapeHtml(BRAND.name || 'RITAM')} (${escapeHtml(BRAND.sanskrit || 'ऋतम्')})</div>
-              <p style="font-size:13px;line-height:1.65;margin-bottom:12px;">
-                ${escapeHtml(BRAND.tagline || 'The Art of Modern Menswear')}. Curated silhouettes, boxy fits, winter layers &amp; everyday essentials from Kaithal, delivered All-India.
-              </p>
-              <div style="font-size:12px;color:var(--color-text-muted);">${escapeHtml(BRAND.address || '')}</div>
-              <div style="font-size:12px;color:var(--color-text-muted);margin-top:4px;">${escapeHtml(BRAND.hours || '')}</div>
-              ${socials.length ? `
-                <div class="footer-social-list">
-                  ${socials.map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${escapeHtml(s.name)}</a>`).join('')}
-                </div>` : ''}
-            </div>
-
-            <div>
-              <div class="footer-heading">Top Categories</div>
+            <div class="footer-col-links">
+              <div class="footer-heading">Online Shopping</div>
               <div class="footer-links" id="footer-top-cats">
                 ${cats.map((c) => `<a href="shop.html?category=${encodeURIComponent(c.name)}">${escapeHtml(c.name)}</a>`).join('')}
               </div>
             </div>
 
-            <div>
-              <div class="footer-heading">Customer Care</div>
+            <div class="footer-col-links">
+              <div class="footer-heading">Customer Policies</div>
               <div class="footer-links">
                 <a href="store.html#track-order">Track Your Order</a>
                 <a href="store.html">Store Address &amp; Timings</a>
@@ -302,16 +344,41 @@
               </div>
             </div>
 
-            <div>
-              <div class="footer-heading">The RITAM Promise</div>
+            <div class="footer-col-social">
+              <div class="footer-heading">Keep In Touch</div>
+              ${socials.length ? `
+                <div class="footer-social-list">
+                  ${socials.map((s) => `
+                    <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="${escapeHtml(s.name)}" title="${escapeHtml(s.name)}">
+                      ${getSocialLogoSvg(s.name)}
+                    </a>`).join('')}
+                </div>` : ''}
+              <p class="footer-brand-desc">
+                <strong>${escapeHtml(BRAND.name || 'RITAM')} (${escapeHtml(BRAND.sanskrit || 'ऋतम्')})</strong> — ${escapeHtml(BRAND.tagline || 'The Art of Modern Menswear')}. Curated silhouettes, boxy fits &amp; winter layers from Kaithal, delivered All-India.
+              </p>
+            </div>
+
+            <div class="footer-col-promise">
               <div class="footer-trust-item">
                 <span class="footer-trust-icon">${ICONS.shield}</span>
-                <div><strong>100% Live Inventory</strong><br>Real-time stock directly from our Kaithal store.</div>
+                <div class="footer-trust-text"><strong>100% LIVE INVENTORY</strong> directly from our Kaithal store</div>
               </div>
               <div class="footer-trust-item">
                 <span class="footer-trust-icon">${ICONS.truck}</span>
-                <div><strong>All-India Delivery &amp; Store Pickup</strong><br>Free express delivery on Prepaid UPI orders ₹${CFG.DELIVERY?.freePrepaidThreshold || 1999}+.</div>
+                <div class="footer-trust-text"><strong>ALL-INDIA DELIVERY</strong> &amp; free Prepaid UPI shipping above ₹${CFG.DELIVERY?.freePrepaidThreshold || 1999}</div>
               </div>
+            </div>
+          </div>
+
+          <div class="footer-office-strip">
+            <div class="footer-office-block">
+              <div class="footer-heading">Registered Store Address</div>
+              <div>${escapeHtml(BRAND.address || '')}</div>
+              <div class="footer-office-hours">${escapeHtml(BRAND.hours || '')}</div>
+            </div>
+            <div class="footer-office-contact">
+              <div>Need Help? <a href="mailto:${escapeHtml(BRAND.email || '')}">${escapeHtml(BRAND.email || '')}</a></div>
+              <div>Phone / WhatsApp: <strong>${escapeHtml(BRAND.supportPhoneDisplay || '')}</strong></div>
             </div>
           </div>
         </div>
@@ -319,11 +386,12 @@
         <div class="footer-bottom">
           <div class="container footer-bottom-inner">
             <div>&copy; ${new Date().getFullYear()} ${escapeHtml(BRAND.name || 'RITAM')} Menswear. All rights reserved.</div>
-            <div>Support: <a href="mailto:${escapeHtml(BRAND.email || '')}" style="text-decoration:underline;">${escapeHtml(BRAND.email || '')}</a> • ${escapeHtml(BRAND.supportPhoneDisplay || '')}</div>
+            <div>Kaithal, Haryana • Pan-India Express Shipping</div>
           </div>
         </div>
       </footer>`;
   }
+
 
   // --------------------------------------------------------------------------
   // 4. MYNTRA PRODUCT CARD & SKELETON RENDERERS
