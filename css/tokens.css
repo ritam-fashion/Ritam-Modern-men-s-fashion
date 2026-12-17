@@ -1,60 +1,60 @@
 /* ============================================================================
    RITAM MENSWEAR — DESIGN SYSTEM TOKENS (css/tokens.css)
-   Myntra-Inspired Clean Retail System (Pure White + Charcoal + Pink/Coral)
+   Myntra App-Inspired Minimal Retail System (Crisp Sans + Soft Corners)
    ============================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   /* 1. Brand & Action Colors */
   --color-accent: #ff3f6c;         /* Myntra Signature Pink/Coral (Primary CTA) */
   --color-accent-hover: #e72e5b;   /* Hover state */
   --color-accent-soft: #fff0f4;    /* Subtle pink tint for active badges/pills */
-  --color-discount: #ff905a;       /* Myntra Discount (% OFF) highlight */
-  --color-success: #03a685;        /* FREE Delivery, Verified, Savings teal-green */
+  --color-discount: #ee7a2d;       /* Crisp readable warm orange (% OFF) */
+  --color-success: #03a685;        /* FREE Delivery, Verified, Best Price green */
   --color-success-soft: #e6f7f3;   /* Soft green badge background */
   --color-warning: #e69500;        /* Low stock alert */
   --color-danger: #d93025;         /* Out of stock / Validation error */
 
   /* 2. Surfaces & Backgrounds */
   --color-bg: #ffffff;             /* Pure white garment-accurate canvas */
-  --color-bg-soft: #f5f5f6;        /* Myntra search bar, chips & footer grey */
-  --color-bg-muted: #fafbfc;       /* Subtle section background */
+  --color-bg-soft: #f5f5f6;        /* Subtle chips, gallery & secondary bg */
+  --color-bg-muted: #fafbfc;       /* Soft footer & info card background */
   --color-surface: #ffffff;        /* Cards, modals, drawers */
-  --color-dark: #282c3f;           /* Deep charcoal dark banners / announcement */
+  --color-dark: #1f222e;           /* Clean deep charcoal banners */
   --color-white: #ffffff;
 
-  /* 3. Text Hierarchy */
-  --color-text-primary: #282c3f;   /* Brand names, headings, final prices */
+  /* 3. Text Hierarchy (Myntra Clean Contrast) */
+  --color-text-primary: #1f222e;   /* Brand names, headings, final prices */
   --color-text-secondary: #535766; /* Product titles, specs, body copy */
-  --color-text-muted: #7e818c;     /* Strikethrough MRP, helper text */
-  --color-text-light: #94969f;     /* Placeholders, breadcrumbs, timestamps */
+  --color-text-muted: #7e818c;     /* Helper text, labels */
+  --color-text-light: #94969f;     /* Strikethrough MRP, placeholders, breadcrumbs */
 
   /* 4. Borders & Dividers */
-  --color-border: #eaeaec;         /* Standard subtle divider */
-  --color-border-strong: #d4d5d9;  /* Inputs, size circles, secondary buttons */
-  --color-border-dark: #282c3f;    /* Selected / focused outline */
+  --color-border: #ececef;         /* Ultra-clean subtle hairline divider */
+  --color-border-strong: #d8d9df;  /* Inputs, size circles, secondary buttons */
+  --color-border-dark: #1f222e;    /* Selected / focused outline */
 
-  /* 5. Typography */
-  --font-sans: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* 5. Typography (Minimal Geometric Sans — Zero Faux-Bold) */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-devanagari: 'Noto Serif Devanagari', Georgia, serif;
 
-  /* Font Sizes */
+  /* Font Sizes (Balanced Mobile-First Retail Scale) */
   --text-2xs: 0.625rem;  /* 10px - Micro badges */
   --text-xs: 0.75rem;    /* 12px - Labels, pills, breadcrumbs */
-  --text-sm: 0.875rem;   /* 14px - Product titles, body, nav links */
-  --text-base: 1rem;     /* 16px - Card brand, standard headings */
-  --text-lg: 1.125rem;   /* 18px - PDP price, drawer headers */
-  --text-xl: 1.375rem;   /* 22px - Section headings */
-  --text-2xl: 1.75rem;   /* 28px - Page titles */
-  --text-3xl: 2.25rem;   /* 36px - Hero display headlines */
+  --text-sm: 0.84375rem; /* 13.5px - Product titles, body, nav links */
+  --text-base: 0.9375rem;/* 15px - Standard headings & inputs */
+  --text-lg: 1.0625rem;  /* 17px - Section headers, drawer titles */
+  --text-xl: 1.25rem;    /* 20px - PDP price, page headings */
+  --text-2xl: 1.5rem;    /* 24px - Desktop section titles */
+  --text-3xl: 2.125rem;  /* 34px - Hero display headlines */
 
-  /* Font Weights */
+  /* Font Weights (Matched strictly to imported 400–700 weights) */
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-semibold: 600;
-  --fw-bold: 700;
-  --fw-extrabold: 800;
+  --fw-semibold: 500;
+  --fw-bold: 600;
+  --fw-extrabold: 700;
 
   /* 6. Spacing Scale (4px Base) */
   --space-1: 4px;
@@ -68,27 +68,27 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* 7. Layout Dimensions */
+  /* 7. Layout Dimensions (Synced with Slim Header) */
   --container-max: 1360px;
-  --header-h-desktop: 80px;
-  --header-h-mobile: 56px;
+  --header-h-desktop: 70px;
+  --header-h-mobile: 52px;
   --sidebar-w: 252px;
-  --mobile-bar-h: 52px;
+  --mobile-bar-h: 56px;
 
-  /* 8. Border Radii (Crisp Retail Style) */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* 8. Border Radii (Soft Myntra App Curves) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
 
-  /* 9. Elevation & Shadows */
-  --shadow-header: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
-  --shadow-card: 0 2px 16px 4px rgba(40, 44, 63, 0.07);
-  --shadow-dropdown: 0 8px 24px rgba(40, 44, 63, 0.12);
-  --shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.18);
-  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.25);
-  --shadow-sticky-bottom: 0 -2px 10px rgba(0, 0, 0, 0.08);
+  /* 9. Elevation & Shadows (Light & Airy App Finish) */
+  --shadow-header: 0 2px 10px rgba(31, 34, 46, 0.05);
+  --shadow-card: 0 4px 16px rgba(31, 34, 46, 0.07);
+  --shadow-dropdown: 0 8px 24px rgba(31, 34, 46, 0.10);
+  --shadow-drawer: 0 12px 32px rgba(31, 34, 46, 0.16);
+  --shadow-modal: 0 16px 44px rgba(31, 34, 46, 0.22);
+  --shadow-sticky-bottom: 0 -2px 12px rgba(31, 34, 46, 0.07);
 
   /* 10. Z-Index Layers */
   --z-base: 1;
@@ -104,5 +104,5 @@
   /* 11. Transitions */
   --ease-fast: 150ms ease;
   --ease-base: 240ms cubic-bezier(0.25, 0.8, 0.25, 1);
-  --ease-slow: 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slow: 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
