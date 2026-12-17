@@ -1,5 +1,7 @@
 // ============================================================================
 // RITAM MENSWEAR — PRODUCT DETAIL PAGE ENGINE (js/product.js)
+// Production-Hardened: Myntra Color Swatches, Safe Re-render, Image Fallbacks,
+// Pincode Race Guard & Deduplicated Similar Products
 // ============================================================================
 
 (function () {
@@ -16,6 +18,7 @@
   let addedToBag = false;
   let galleryImages = [];
   let lightboxIndex = 0;
+  let pincodeReqId = 0;
 
   // --------------------------------------------------------------------------
   // 1. DYNAMIC SEO & PRODUCT JSON-LD SCHEMA
@@ -42,6 +45,7 @@
       '@type': 'Product',
       name: p.name,
       sku: p.sku,
+      color: p.color || undefined,
       brand: { '@type': 'Brand', name: p.brand || 'RITAM' },
       category: p.category,
       description: p.description || `${p.name} — ${p.fit || ''} ${p.fabric || ''}`.trim(),
@@ -58,7 +62,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. BREADCRUMB, GALLERY & FULL-SCREEN LIGHTBOX
+  // 2. BREADCRUMB, GALLERY, COLOR SWATCHES & LIGHTBOX
   // --------------------------------------------------------------------------
 
   function renderBreadcrumb(p) {
@@ -84,7 +88,7 @@
         <div id="pdp-gallery-track" class="pdp-gallery-track no-scrollbar ${single ? 'single-photo' : ''}">
           ${galleryImages.map((src, i) => `
             <div class="pdp-gallery-item" data-lightbox-idx="${i}">
-              <img src="${UI.escapeHtml(src)}" alt="${UI.escapeHtml(p.name)} - View ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}">
+              <img src="${UI.escapeHtml(src)}" alt="${UI.escapeHtml(p.name)} - View ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}" data-fallback-brand="${UI.escapeHtml(p.brand || 'RITAM')}">
             </div>`).join('')}
         </div>
         ${!single ? `
@@ -99,12 +103,83 @@
       </div>`;
   }
 
+  // Myntra-style More Colors Photo Thumbnail Strip (auto-hides if only 1 color exists)
+  function buildColorSwatchesHtml(p) {
+    const variants = API.getColorVariants ? API.getColorVariants(allProducts, p) : [];
+    if (variants.length <= 1) return '';
+
+    const activeSku = String(p.sku || '').trim().toUpperCase();
+
+    return `
+      <div class="pdp-colors-section">
+        <div class="pdp-color-header">
+          <span class="size-heading">More Colors</span>
+          ${p.color ? `<span class="pdp-color-current">${UI.escapeHtml(p.color)}</span>` : ''}
+        </div>
+        <div id="pdp-color-strip" class="pdp-color-strip no-scrollbar">
+          ${variants.map((v) => {
+            const vSku = String(v.sku || '').trim().toUpperCase();
+            const isActive = vSku === activeSku;
+            const isOos = v.inStock === false;
+            const thumb = (v.thumbs && v.thumbs[0])
+              || (v.images && v.images[0])
+              || UI.getPlaceholderImage(v.brand);
+            const label = v.color || v.sku;
+
+            return `
+              <button type="button"
+                class="pdp-color-card ${isActive ? 'is-active' : ''} ${isOos ? 'is-oos' : ''}"
+                data-variant-sku="${UI.escapeHtml(v.sku)}"
+                aria-label="Color: ${UI.escapeHtml(label)}${isOos ? ' (Out of stock)' : ''}"
+                aria-current="${isActive ? 'true' : 'false'}">
+                <span class="pdp-color-thumb">
+                  <img src="${UI.escapeHtml(thumb)}" alt="${UI.escapeHtml(v.name)} - ${UI.escapeHtml(label)}" loading="lazy" data-fallback-brand="${UI.escapeHtml(v.brand || 'RITAM')}">
+                  ${isOos ? '<span class="pdp-color-oos-tag">Out</span>' : ''}
+                </span>
+                <span class="pdp-color-label line-clamp-1">${UI.escapeHtml(label)}</span>
+              </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <hr class="pdp-divider">`;
+  }
+
+  function attachImageFallbacks(container) {
+    if (!container) return;
+    container.querySelectorAll('img[data-fallback-brand]').forEach((img) => {
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = UI.getPlaceholderImage(img.dataset.fallbackBrand || 'RITAM');
+      }, { once: true });
+    });
+  }
+
+  function switchColorVariant(targetSku, pushUrl = true) {
+    const target = API.findProductBySku(allProducts, targetSku);
+    if (!target) return;
+
+    const currentSku = String(currentProduct?.sku || '').trim().toUpperCase();
+    if (String(target.sku || '').trim().toUpperCase() === currentSku) return;
+
+    closeLightbox();
+
+    if (pushUrl && window.history && window.history.pushState) {
+      const nextUrl = `product.html?sku=${encodeURIComponent(target.sku)}`;
+      window.history.pushState({ sku: target.sku }, '', nextUrl);
+    }
+
+    renderProduct(target);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function wireGalleryScroll() {
     const track = document.getElementById('pdp-gallery-track');
     const dots = document.querySelectorAll('#pdp-gallery-dots .pdp-gallery-dot');
     const countEl = document.getElementById('pdp-photo-count');
     if (!track || galleryImages.length <= 1) return;
 
+    track.scrollLeft = 0;
     track.addEventListener('scroll', () => {
       if (window.innerWidth >= 1024) return;
       const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
@@ -115,16 +190,21 @@
 
   function openLightbox(index) {
     const overlay = document.getElementById('pdp-lightbox');
-    if (!overlay || !galleryImages.length) return;
+    const imgEl = document.getElementById('lightbox-img');
+    const counterEl = document.getElementById('lightbox-counter');
+    if (!overlay || !imgEl || !galleryImages.length) return;
+
     lightboxIndex = (index + galleryImages.length) % galleryImages.length;
-    document.getElementById('lightbox-img').src = galleryImages[lightboxIndex];
-    document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
+    imgEl.src = galleryImages[lightboxIndex];
+    if (counterEl) counterEl.textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
     overlay.classList.add('open');
     document.body.classList.add('body-lock');
   }
 
   function closeLightbox() {
-    document.getElementById('pdp-lightbox')?.classList.remove('open');
+    const overlay = document.getElementById('pdp-lightbox');
+    if (!overlay || !overlay.classList.contains('open')) return;
+    overlay.classList.remove('open');
     document.body.classList.remove('body-lock');
   }
 
@@ -134,7 +214,7 @@
 
   function renderPincodeOutcome(info) {
     const box = document.getElementById('pdp-pincode-result');
-    if (!box || !currentProduct) return;
+    if (!box || !currentProduct || !Pin) return;
 
     if (!info || !info.valid) {
       box.innerHTML = `<div class="form-error">${UI.escapeHtml(info?.error || 'Invalid pincode.')}</div>`;
@@ -185,7 +265,7 @@
   async function handlePincodeCheck(rawVal) {
     const box = document.getElementById('pdp-pincode-result');
     const btn = document.getElementById('pdp-pin-btn');
-    if (!box) return;
+    if (!box || !Pin) return;
 
     const clean = String(rawVal || '').replace(/\D/g, '').slice(0, 6);
     if (!Pin.isValidFormat(clean)) {
@@ -193,13 +273,21 @@
       return;
     }
 
+    const reqId = ++pincodeReqId;
     if (btn) btn.textContent = '...';
     box.innerHTML = '<div class="text-muted">Checking serviceability &amp; delivery date...</div>';
 
-    const info = await Pin.lookupPincode(clean);
-    if (btn) btn.textContent = 'CHECK';
-    if (info.valid) State.savePincode(info);
-    renderPincodeOutcome(info);
+    try {
+      const info = await Pin.lookupPincode(clean);
+      if (reqId !== pincodeReqId) return; // Ignore stale response
+      if (btn) btn.textContent = 'Check';
+      if (info.valid) State.savePincode(info);
+      renderPincodeOutcome(info);
+    } catch (err) {
+      if (reqId !== pincodeReqId) return;
+      if (btn) btn.textContent = 'Check';
+      renderPincodeOutcome({ valid: false, error: 'Unable to check pincode right now. Please retry.' });
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -325,10 +413,31 @@
     UI.showToast(`Added (${selectedSize || 'Free Size'}) to Bag`, 'success');
   }
 
-  function renderProduct(p) {
+  function productNeedsRefresh(prev, next, prevVariantCount, nextVariantCount) {
+    if (!prev || !next) return true;
+    return (
+      prev.price !== next.price
+      || prev.mrp !== next.mrp
+      || prev.inStock !== next.inStock
+      || prev.stock !== next.stock
+      || (prev.sizes || []).join('|') !== (next.sizes || []).join('|')
+      || (prev.images || []).join('|') !== (next.images || []).join('|')
+      || prevVariantCount !== nextVariantCount
+    );
+  }
+
+  
+          function renderProduct(p, options = {}) {
+    const { preserveSize = false } = options;
+    const availableSizes = (p.sizes && p.sizes.length) ? p.sizes : ['Free Size'];
+
     currentProduct = p;
-    selectedSize = (p.sizes && p.sizes.length === 1) ? p.sizes[0] : '';
-    addedToBag = false;
+    if (preserveSize && selectedSize && availableSizes.includes(selectedSize) && p.inStock !== false) {
+      // Keep user's already selected size on silent catalog refresh
+    } else {
+      selectedSize = (availableSizes.length === 1 && p.inStock !== false) ? availableSizes[0] : '';
+      addedToBag = false;
+    }
 
     injectProductSEO(p);
     renderBreadcrumb(p);
@@ -372,6 +481,9 @@
 
           <hr class="pdp-divider">
 
+          <!-- Myntra-Style More Colors Strip (Auto-hides if only 1 color) -->
+          ${buildColorSwatchesHtml(p)}
+
           <!-- Circular Size Selector -->
           <div id="pdp-size-wrap">
             <div class="size-header">
@@ -379,7 +491,7 @@
               <button type="button" id="pdp-size-chart-btn" class="size-chart-trigger">Size Chart &rsaquo;</button>
             </div>
             <div id="pdp-size-circles" class="size-circles-wrap">
-              ${(p.sizes && p.sizes.length ? p.sizes : ['Free Size']).map((sz) => `
+              ${availableSizes.map((sz) => `
                 <button type="button" class="size-circle-btn ${selectedSize === sz ? 'active' : ''}" data-size-val="${UI.escapeHtml(sz)}" ${isOut ? 'disabled' : ''}>
                   ${UI.escapeHtml(sz)}
                 </button>`).join('')}
@@ -434,6 +546,7 @@
     mount.classList.remove('hidden');
     document.getElementById('pdp-mobile-bar')?.classList.remove('hidden');
 
+    attachImageFallbacks(mount);
     updateWishlistUI();
     updateBagButtonUI();
     wireGalleryScroll();
@@ -451,7 +564,16 @@
     const grid = document.getElementById('pdp-similar-grid');
     if (!section || !grid) return;
 
-    const others = allProducts.filter((x) => x.sku !== p.sku);
+    const currentGroup = String(p.styleGroup || '').trim().toUpperCase();
+    const pool = API.getUniqueStyleProducts ? API.getUniqueStyleProducts(allProducts) : allProducts;
+
+    const others = pool.filter((x) => {
+      if (!x || x.sku === p.sku) return false;
+      // Exclude sibling colors of the same article (already shown under More Colors)
+      if (currentGroup && String(x.styleGroup || '').trim().toUpperCase() === currentGroup) return false;
+      return true;
+    });
+
     const scored = others.map((x) => {
       let score = 0;
       if (x.category === p.category) score += 3;
@@ -471,7 +593,7 @@
     section.classList.remove('hidden');
   }
 
-// --------------------------------------------------------------------------
+ // --------------------------------------------------------------------------
   // 5. INTERACTIONS & BOOTSTRAP
   // --------------------------------------------------------------------------
 
@@ -479,6 +601,12 @@
     document.getElementById('pdp-gallery-track')?.addEventListener('click', (e) => {
       const card = e.target.closest('[data-lightbox-idx]');
       if (card) openLightbox(Number(card.dataset.lightboxIdx));
+    });
+
+    document.getElementById('pdp-color-strip')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-variant-sku]');
+      if (!btn) return;
+      switchColorVariant(btn.dataset.variantSku, true);
     });
 
     document.getElementById('pdp-size-circles')?.addEventListener('click', (e) => {
@@ -493,13 +621,12 @@
 
     document.getElementById('pdp-bag-btn')?.addEventListener('click', handleAddToBag);
 
-    const handleWish = () => {
+    document.getElementById('pdp-wish-btn')?.addEventListener('click', () => {
       if (!currentProduct) return;
       const res = State.toggleWishlist(currentProduct);
       updateWishlistUI();
       UI.showToast(res.added ? 'Saved to Wishlist' : 'Removed from Wishlist', res.added ? 'success' : 'info');
-    };
-    document.getElementById('pdp-wish-btn')?.addEventListener('click', handleWish);
+    });
 
     document.getElementById('pdp-size-chart-btn')?.addEventListener('click', () => {
       document.getElementById('size-chart-modal')?.classList.add('open');
@@ -513,18 +640,28 @@
 
     document.getElementById('pdp-wa-ask')?.addEventListener('click', () => {
       if (!currentProduct) return;
-      const msg = `Hi RITAM! I have a quick question about:\n*${currentProduct.name}* (SKU: ${currentProduct.sku})\nPrice: ${UI.formatPrice(currentProduct.price)}${selectedSize ? `\nSize: ${selectedSize}` : ''}\nLink: ${window.location.href}`;
-      window.open(`https://wa.me/${BRAND.whatsappNumber || ''}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      const lines = [
+        'Hi RITAM! I have a quick question about:',
+        `*${currentProduct.name}* (SKU: ${currentProduct.sku})`,
+        currentProduct.color ? `Color: ${currentProduct.color}` : '',
+        `Price: ${UI.formatPrice(currentProduct.price)}`,
+        selectedSize ? `Size: ${selectedSize}` : '',
+        `Link: ${window.location.href}`
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/${BRAND.whatsappNumber || ''}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
     });
 
     document.getElementById('pdp-share-btn')?.addEventListener('click', async () => {
+      if (!currentProduct) return;
       const shareData = { title: currentProduct.name, text: `${currentProduct.name} at RITAM`, url: window.location.href };
       try {
         if (navigator.share) {
           await navigator.share(shareData);
-        } else {
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(window.location.href);
           UI.showToast('Product link copied!', 'success');
+        } else {
+          UI.showToast('Copy link from browser address bar', 'info');
         }
       } catch (e) {}
     });
@@ -563,6 +700,14 @@
       if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
     });
 
+    window.addEventListener('popstate', () => {
+      closeLightbox();
+      const nextSku = UI.getQueryParam('sku').trim();
+      if (nextSku && allProducts.length) {
+        switchColorVariant(nextSku, false);
+      }
+    });
+
     window.addEventListener('ritam:state-changed', updateWishlistUI);
   }
 
@@ -580,8 +725,21 @@
     try {
       const catalog = await API.getCatalog({
         onFresh: (fresh) => {
+          const prevVariantCount = currentProduct && API.getStyleVariantCount
+            ? API.getStyleVariantCount(allProducts, currentProduct)
+            : 0;
           allProducts = fresh.products || [];
           UI.registerProducts(allProducts, API.getTopCategories(fresh));
+
+          if (currentProduct) {
+            const refreshed = API.findProductBySku(allProducts, currentProduct.sku);
+            const nextVariantCount = refreshed && API.getStyleVariantCount
+              ? API.getStyleVariantCount(allProducts, refreshed)
+              : 0;
+            if (refreshed && productNeedsRefresh(currentProduct, refreshed, prevVariantCount, nextVariantCount)) {
+              renderProduct(refreshed, { preserveSize: true });
+            }
+          }
         }
       });
       allProducts = catalog.products || [];
