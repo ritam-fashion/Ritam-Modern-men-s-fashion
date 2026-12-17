@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All Menswear — RITAM (ऋतम्)</title>
+  <meta name="description" content="Explore live menswear inventory at RITAM — filter by category, boxy &amp; oversized fits, sizes, colors, patterns, and price with All-India delivery.">
+  <meta name="theme-color" content="#FF3F6C">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RITAM Menswear">
+  <meta property="og:title" content="Shop Modern Menswear — RITAM">
+  <meta property="og:description" content="Filter by fit, size, color &amp; occasion. Live stock from RITAM Kaithal, delivered All-India.">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <!-- Shared Sticky Header, Search & Top-10 Category Bar -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Breadcrumb & Dynamic Page Title -->
+    <section class="shop-head">
+      <div class="container">
+        <nav id="shop-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Menswear</span>
+        </nav>
+        <div class="shop-title-row">
+          <h1 id="shop-page-title" class="shop-page-title">All Menswear Articles</h1>
+          <span id="shop-item-count" class="shop-item-count"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Catalog Layout -->
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Desktop Left Filter Sidebar -->
+        <aside class="shop-sidebar" aria-label="Product Filters">
+          <div class="sidebar-top">
+            <span class="sidebar-heading">Filters</span>
+            <button type="button" id="desktop-clear-all" class="clear-all-btn hidden">Clear All</button>
+          </div>
+          <div id="desktop-filter-body"></div>
+        </aside>
+
+        <!-- Right Catalog Grid Area -->
+        <section class="shop-main" aria-label="Product Listing">
+          <div class="shop-toolbar">
+            <div id="active-filter-chips" class="active-chips-wrap"></div>
+
+            <div class="sort-desktop-wrap">
+              <label for="desktop-sort-select">Sort by:</label>
+              <select id="desktop-sort-select" class="sort-desktop-select">
+                <option value="recommended">Recommended</option>
+                <option value="newest">What's New</option>
+                <option value="popular">Popularity (Most Ordered)</option>
+                <option value="discount">Better Discount</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="shop-products-grid" class="product-grid"></div>
+
+          <!-- Empty Filter Result State -->
+          <div id="shop-empty-state" class="empty-state hidden">
+            <div class="empty-state-icon">&#128269;</div>
+            <h2 class="empty-state-title">No Matching Articles Found</h2>
+            <p class="empty-state-desc">Try clearing a few filters or browse our complete live menswear catalog.</p>
+            <button type="button" id="shop-empty-reset" class="btn btn-primary">Reset All Filters</button>
+          </div>
+
+          <!-- Pagination Load More -->
+          <div id="shop-load-more-wrap" class="text-center hidden" style="margin-top:var(--space-8);">
+            <button type="button" id="shop-load-more-btn" class="btn btn-outline btn-lg">Load More</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Bar (Myntra Style: SORT | FILTER) -->
+  <div class="mobile-shop-bar" role="region" aria-label="Sort and Filter controls">
+    <button type="button" id="mobile-sort-trigger" class="mobile-bar-btn">
+      <span>&#8645;</span>
+      <span>Sort</span>
+    </button>
+    <button type="button" id="mobile-filter-trigger" class="mobile-bar-btn">
+      <span>&#9776;</span>
+      <span>Filter</span>
+      <span id="mobile-filter-count" class="mobile-bar-dot hidden">0</span>
+    </button>
+  </div>
+
+  <!-- Mobile Sort Bottom Sheet -->
+  <div id="mobile-sort-overlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-label="Sort Products">
+    <div class="bottom-sheet">
+      <div class="modal-head">
+        <span class="modal-title">Sort By</span>
+        <button type="button" id="mobile-sort-close" class="modal-close" aria-label="Close sort menu">&times;</button>
+      </div>
+      <div id="mobile-sort-options" class="sort-sheet-list"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Split-Pane Filter Modal -->
+  <div id="mobile-filter-modal" class="mobile-filter-modal" role="dialog" aria-modal="true" aria-label="Filter Products">
+    <div class="mf-header">
+      <span class="mf-title">Filters</span>
+      <button type="button" id="mf-clear-all" class="clear-all-btn">Clear All</button>
+    </div>
+    <div class="mf-body">
+      <div id="mf-tabs" class="mf-tabs"></div>
+      <div id="mf-options" class="mf-options"></div>
+    </div>
+    <div class="mf-footer">
+      <button type="button" id="mf-close-btn" class="mf-close-btn">Close</button>
+      <button type="button" id="mf-apply-btn" class="mf-apply-btn">Apply</button>
+    </div>
+  </div>
+
+  <!-- Shared Multi-Column Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Core Scripts (Strict Load Order) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pincode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
