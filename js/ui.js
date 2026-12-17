@@ -456,6 +456,12 @@
   }
 
   function initShell(options = {}) {
+if (!document.querySelector('link[rel="icon"]')) {
+  const fav = document.createElement('link');
+  fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = 'assets/favicon.svg';
+  document.head.appendChild(fav);
+}
+
     activeCategory = options.activeCategory || getQueryParam('category') || '';
     const headerMount = document.getElementById('site-header');
     const footerMount = document.getElementById('site-footer');
