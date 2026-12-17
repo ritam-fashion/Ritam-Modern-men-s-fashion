@@ -4,7 +4,7 @@
 
 window.RITAM_CONFIG = {
   // 1. Live Backend v2.0 API URL (Google Apps Script)
-  API_URL: 'https://script.google.com/macros/s/AKfycbzlO0p1QNR-RIk96RdivbS2hlRK9rXvZ-Mlg7KEsRC78R4lFEd1pOgtpod-XzkL_CWl/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycby_YB2QFrJGYIi0OR1WuSe5EVmE_TgvwJxAoCP0brvA_GHv0K0fIdCaexDZUPhgamAJ/exec',
 
   // 2. Brand & Store Details (Store Page, Footer & SEO ke liye)
   BRAND: {
