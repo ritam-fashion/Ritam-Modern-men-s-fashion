@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag &amp; Checkout — RITAM (ऋतम्) Menswear</title>
+  <meta name="description" content="Review your RITAM shopping bag, check All-India pincode delivery charges, and complete checkout via Prepaid UPI, Cash on Delivery, or Free Store Pickup.">
+  <meta name="theme-color" content="#FF3F6C">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <style>
+    .order-receipt-grid .spec-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .order-receipt-grid .spec-value {
+      font-size: 14px;
+      font-weight: var(--fw-bold);
+      color: var(--color-text-primary);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Sticky Header (Minimal Checkout Mode) -->
+  <div id="site-header"></div>
+
+  <main class="bag-page">
+    <div class="container">
+      <!-- Myntra-Style Checkout Progress Strip -->
+      <div class="checkout-steps" aria-label="Checkout progress">
+        <span class="checkout-step active">1. Bag</span>
+        <span class="checkout-step-line"></span>
+        <span class="checkout-step active">2. Delivery</span>
+        <span class="checkout-step-line"></span>
+        <span class="checkout-step">3. Payment</span>
+      </div>
+
+      <!-- 1. Empty Bag State -->
+      <div id="bag-empty-state" class="empty-state hidden">
+        <div class="empty-state-icon">&#128717;</div>
+        <h1 class="empty-state-title">Hey, Your Bag Feels Light!</h1>
+        <p class="empty-state-desc">There is nothing in your bag right now. Add fresh boxy shirts, winter layers, or items from your wishlist.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a href="shop.html" class="btn btn-primary">Explore Catalog</a>
+          <a href="wishlist.html" class="btn btn-outline">Add From Wishlist</a>
+        </div>
+      </div>
+
+      <!-- 2. Order Confirmation Receipt (Shown After Successful Submit) -->
+      <div id="bag-success-view" class="hidden"></div>
+
+      <!-- 3. Active Bag & Checkout 2-Column Layout -->
+      <div id="bag-checkout-grid" class="bag-layout hidden">
+        <!-- LEFT COLUMN: Bag Items + Delivery + Payment -->
+        <div class="bag-left-col">
+          <!-- Free Delivery Progress Banner -->
+          <div id="free-ship-banner" class="free-ship-banner"></div>
+
+          <!-- Pincode Check Strip -->
+          <div id="bag-pincode-strip" class="bag-pincode-strip">
+            <div id="bag-pin-status"></div>
+            <form id="bag-pin-form" class="bag-pin-form">
+              <input type="text" id="bag-pin-input" inputmode="numeric" maxlength="6" placeholder="Pincode" aria-label="Delivery pincode">
+              <button type="submit" id="bag-pin-btn" class="btn btn-outline-accent btn-sm">Check</button>
+            </form>
+          </div>
+
+          <!-- Section A: Bag Items List -->
+          <section class="bag-section-card" aria-labelledby="heading-bag-items">
+            <div class="bag-card-head">
+              <h1 id="heading-bag-items" class="bag-card-title">Shopping Bag</h1>
+              <span id="bag-items-count" class="text-muted fw-semibold" style="font-size:13px;"></span>
+            </div>
+            <div id="bag-items-list" class="bag-items-list"></div>
+          </section>
+
+          <!-- Section B: Fulfillment & Customer Details -->
+          <section class="bag-section-card" aria-labelledby="heading-delivery-details">
+            <div class="bag-card-head">
+              <h2 id="heading-delivery-details" class="bag-card-title">Delivery or Store Pickup</h2>
+              <span class="badge badge-soft">Step 2</span>
+            </div>
+
+            <div class="choice-grid" style="margin-bottom:var(--space-5);">
+              <label class="choice-card active" data-order-type-card="Home Delivery">
+                <input type="radio" name="orderType" value="Home Delivery" checked>
+                <div>
+                  <div class="choice-title">All-India Home Delivery</div>
+                  <div class="choice-desc">Courier dispatch from Kaithal with live zone ETA &amp; tracking</div>
+                </div>
+              </label>
+
+              <label class="choice-card" data-order-type-card="Store Pickup">
+                <input type="radio" name="orderType" value="Store Pickup">
+                <div>
+                  <div class="choice-title">Store Pickup &amp; Try (FREE)</div>
+                  <div class="choice-desc">Reserve online, try in-store at RITAM Kaithal — ₹0 delivery fee</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Store Pickup Info (Hidden when Home Delivery is active) -->
+            <div id="store-pickup-info" class="store-pickup-note hidden">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-success);margin-bottom:4px;">Pickup Location</div>
+              <div id="store-pickup-address"></div>
+            </div>
+
+            <!-- Customer Contact Details -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cust-name" class="form-label">Full Name *</label>
+                <input type="text" id="cust-name" class="form-control" placeholder="e.g. Rohan Sharma" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="cust-phone" class="form-label">WhatsApp / Mobile Number *</label>
+                <input type="tel" id="cust-phone" class="form-control" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cust-email" class="form-label">Email Address (Optional)</label>
+              <input type="email" id="cust-email" class="form-control" placeholder="For order receipt updates" autocomplete="email">
+            </div>
+
+            <!-- Home Delivery Address Fields -->
+            <div id="delivery-address-fields">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cust-pincode" class="form-label">Delivery Pincode *</label>
+                  <input type="text" id="cust-pincode" class="form-control" inputmode="numeric" maxlength="6" placeholder="6-digit Indian pincode" autocomplete="postal-code">
+                  <span class="form-hint">City &amp; State auto-fill as soon as 6 digits are entered.</span>
+                </div>
+                <div class="form-group">
+                  <label for="cust-city" class="form-label">City / District *</label>
+                  <input type="text" id="cust-city" class="form-control" placeholder="Auto-filled from pincode" autocomplete="address-level2">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cust-state" class="form-label">State *</label>
+                <input type="text" id="cust-state" class="form-control" placeholder="Auto-filled from pincode" autocomplete="address-level1">
+              </div>
+
+              <div class="form-group">
+                <label for="cust-address" class="form-label">Complete Address (House No, Street, Landmark) *</label>
+                <textarea id="cust-address" class="form-control" rows="2" placeholder="House / Flat No., Sector / Colony, Near Landmark"></textarea>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cust-notes" class="form-label">Order / Fitting Notes (Optional)</label>
+              <input type="text" id="cust-notes" class="form-control" placeholder="e.g. Call before delivery / Preferred store visit time">
+            </div>
+          </section>
+
+          <!-- Section C: Payment Mode & Prepaid UPI QR Verification -->
+          <section class="bag-section-card" aria-labelledby="heading-payment-mode">
+            <div class="bag-card-head">
+              <h2 id="heading-payment-mode" class="bag-card-title">Payment Mode</h2>
+              <span class="badge badge-success">Zero Gateway Fee</span>
+            </div>
+
+            <div class="choice-grid">
+              <label class="choice-card active" data-payment-card="Prepaid UPI">
+                <input type="radio" name="paymentMode" value="Prepaid UPI" checked>
+                <div>
+                  <div class="choice-title">Prepaid UPI (Recommended)</div>
+                  <div class="choice-desc">Scan QR / Pay via GPay, PhonePe, Paytm — Save ₹50 COD fee + Free delivery ₹1,999+</div>
+                </div>
+              </label>
+
+              <label id="cod-choice-card" class="choice-card" data-payment-card="Cash on Delivery">
+                <input type="radio" name="paymentMode" value="Cash on Delivery">
+                <div>
+                  <div class="choice-title">Cash on Delivery (COD)</div>
+                  <div id="cod-choice-desc" class="choice-desc">Pay cash at doorstep (+₹50 COD handling fee)</div>
+                </div>
+              </label>
+
+              <label id="store-pay-card" class="choice-card hidden" data-payment-card="Pay at Store">
+                <input type="radio" name="paymentMode" value="Pay at Store">
+                <div>
+                  <div class="choice-title">Pay at Store (Cash / UPI)</div>
+                  <div class="choice-desc">Try your articles at RITAM Kaithal and pay after trial</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Prepaid UPI QR & 12-Digit UTR Panel -->
+            <div id="upi-payment-panel" class="upi-panel">
+              <div class="upi-grid">
+                <div class="upi-qr-box">
+                  <img id="upi-qr-img" src="" alt="RITAM Merchant UPI QR Code">
+                  <div class="upi-qr-caption">Scan with GPay / PhonePe / Paytm</div>
+                </div>
+
+                <div>
+                  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-accent);margin-bottom:6px;">
+                    Step 1: Pay Exact Order Total
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span style="font-size:13px;color:var(--color-text-secondary);">Payable Amount:</span>
+                    <span id="upi-amount-display" class="upi-amount-pill">₹0</span>
+                  </div>
+
+                  <div class="upi-id-row">
+                    <span id="upi-id-display" class="upi-id-text"></span>
+                    <button type="button" id="upi-copy-btn" class="btn btn-outline btn-sm">Copy</button>
+                  </div>
+
+                  <a id="upi-pay-link" href="#" class="btn btn-dark btn-sm btn-block">Open UPI App to Pay &rarr;</a>
+                  <p class="form-hint" style="margin-top:6px;">
+                    Tip: If paying on another phone, scan the QR code or copy the UPI ID above.
+                  </p>
+                </div>
+              </div>
+
+              <div class="utr-highlight-box">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="cust-utr" class="form-label">Step 2: Enter 12-Digit UPI UTR / Transaction Reference No. *</label>
+                  <input type="text" id="cust-utr" class="form-control" inputmode="numeric" maxlength="12"
+                    placeholder="e.g. 435189027416 (12 digits from UPI receipt)">
+                  <span class="form-hint">Found in GPay / PhonePe / Paytm payment details as "UPI Transaction ID" or "UTR".</span>
+                  <div id="utr-error" class="form-error hidden"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Sticky Price Details Summary -->
+        <aside class="price-summary-card" aria-label="Order Price Details">
+          <div class="bag-card-head" style="margin-bottom:var(--space-4);">
+            <h2 class="bag-card-title">Price Details <span id="summary-item-count" class="text-muted" style="font-weight:600;text-transform:none;"></span></h2>
+          </div>
+
+          <div class="price-row">
+            <span>Total MRP</span>
+            <span id="summary-mrp">₹0</span>
+          </div>
+          <div class="price-row">
+            <span>Discount on MRP</span>
+            <span id="summary-discount" class="text-success fw-semibold">₹0</span>
+          </div>
+          <div class="price-row">
+            <span>Est. Parcel Weight</span>
+            <span id="summary-weight" class="text-muted" style="font-size:12px;">0 kg</span>
+          </div>
+          <div class="price-row">
+            <span>Delivery Charges</span>
+            <span id="summary-delivery">₹0</span>
+          </div>
+          <div id="summary-cod-row" class="price-row hidden">
+            <span>COD Handling Fee</span>
+            <span id="summary-cod">₹50</span>
+          </div>
+
+          <div class="price-row total">
+            <span>Total Amount</span>
+            <span id="summary-total">₹0</span>
+          </div>
+
+          <div id="summary-savings-strip" class="savings-strip hidden"></div>
+          <div id="summary-eta-pill" class="eta-summary-pill"></div>
+
+          <button type="button" id="place-order-btn" class="btn btn-primary btn-lg btn-block">Place Order</button>
+
+          <p class="form-hint text-center" style="margin-top:var(--space-3);">
+            100% Live Stock • Direct Store Dispatch from Kaithal, Haryana
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div id="bag-mobile-bar" class="bag-mobile-bar hidden" role="region" aria-label="Checkout summary">
+    <div>
+      <div id="mobile-total-val" class="bag-mobile-total-val">₹0</div>
+      <div id="mobile-total-sub" class="bag-mobile-total-sub">Inclusive of taxes</div>
+    </div>
+    <button type="button" id="mobile-place-order-btn" class="btn btn-primary" style="flex:1;max-width:210px;">Place Order</button>
+  </div>
+
+  <!-- Shared Multi-Column Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Core Scripts (Strict Load Order) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pincode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/bag.js"></script>
+</body>
+</html>
