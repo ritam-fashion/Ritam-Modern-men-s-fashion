@@ -2,6 +2,8 @@
    RITAM MENSWEAR — DESIGN SYSTEM TOKENS (css/tokens.css)
    Myntra-Inspired Clean Retail System (Pure White + Charcoal + Pink/Coral)
    ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 
 :root {
   /* 1. Brand & Action Colors */
