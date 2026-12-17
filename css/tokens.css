@@ -1,0 +1,106 @@
+/* ============================================================================
+   RITAM MENSWEAR — DESIGN SYSTEM TOKENS (css/tokens.css)
+   Myntra-Inspired Clean Retail System (Pure White + Charcoal + Pink/Coral)
+   ============================================================================ */
+
+:root {
+  /* 1. Brand & Action Colors */
+  --color-accent: #ff3f6c;         /* Myntra Signature Pink/Coral (Primary CTA) */
+  --color-accent-hover: #e72e5b;   /* Hover state */
+  --color-accent-soft: #fff0f4;    /* Subtle pink tint for active badges/pills */
+  --color-discount: #ff905a;       /* Myntra Discount (% OFF) highlight */
+  --color-success: #03a685;        /* FREE Delivery, Verified, Savings teal-green */
+  --color-success-soft: #e6f7f3;   /* Soft green badge background */
+  --color-warning: #e69500;        /* Low stock alert */
+  --color-danger: #d93025;         /* Out of stock / Validation error */
+
+  /* 2. Surfaces & Backgrounds */
+  --color-bg: #ffffff;             /* Pure white garment-accurate canvas */
+  --color-bg-soft: #f5f5f6;        /* Myntra search bar, chips & footer grey */
+  --color-bg-muted: #fafbfc;       /* Subtle section background */
+  --color-surface: #ffffff;        /* Cards, modals, drawers */
+  --color-dark: #282c3f;           /* Deep charcoal dark banners / announcement */
+  --color-white: #ffffff;
+
+  /* 3. Text Hierarchy */
+  --color-text-primary: #282c3f;   /* Brand names, headings, final prices */
+  --color-text-secondary: #535766; /* Product titles, specs, body copy */
+  --color-text-muted: #7e818c;     /* Strikethrough MRP, helper text */
+  --color-text-light: #94969f;     /* Placeholders, breadcrumbs, timestamps */
+
+  /* 4. Borders & Dividers */
+  --color-border: #eaeaec;         /* Standard subtle divider */
+  --color-border-strong: #d4d5d9;  /* Inputs, size circles, secondary buttons */
+  --color-border-dark: #282c3f;    /* Selected / focused outline */
+
+  /* 5. Typography */
+  --font-sans: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-devanagari: 'Noto Serif Devanagari', Georgia, serif;
+
+  /* Font Sizes */
+  --text-2xs: 0.625rem;  /* 10px - Micro badges */
+  --text-xs: 0.75rem;    /* 12px - Labels, pills, breadcrumbs */
+  --text-sm: 0.875rem;   /* 14px - Product titles, body, nav links */
+  --text-base: 1rem;     /* 16px - Card brand, standard headings */
+  --text-lg: 1.125rem;   /* 18px - PDP price, drawer headers */
+  --text-xl: 1.375rem;   /* 22px - Section headings */
+  --text-2xl: 1.75rem;   /* 28px - Page titles */
+  --text-3xl: 2.25rem;   /* 36px - Hero display headlines */
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* 6. Spacing Scale (4px Base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 7. Layout Dimensions */
+  --container-max: 1360px;
+  --header-h-desktop: 80px;
+  --header-h-mobile: 56px;
+  --sidebar-w: 252px;
+  --mobile-bar-h: 52px;
+
+  /* 8. Border Radii (Crisp Retail Style) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* 9. Elevation & Shadows */
+  --shadow-header: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 16px 4px rgba(40, 44, 63, 0.07);
+  --shadow-dropdown: 0 8px 24px rgba(40, 44, 63, 0.12);
+  --shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.25);
+  --shadow-sticky-bottom: 0 -2px 10px rgba(0, 0, 0, 0.08);
+
+  /* 10. Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 100;
+  --z-megamenu: 120;
+  --z-mobile-bar: 150;
+  --z-backdrop: 300;
+  --z-drawer: 350;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* 11. Transitions */
+  --ease-fast: 150ms ease;
+  --ease-base: 240ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-slow: 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
