@@ -1,6 +1,6 @@
 /* ============================================================================
    RITAM MENSWEAR — PRODUCT DETAIL PAGE STYLES (css/product.css)
-   Myntra-Refined Gallery, Size Circles, Pincode Checker, Specs & Lightbox
+   Myntra-Refined Gallery, More Colors Swatches, Size Circles, Pincode & Specs
    ============================================================================ */
 
 .pdp-page {
@@ -83,7 +83,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 8%;
+  object-position: top center;
   transition: transform 0.4s ease;
 }
 
@@ -114,11 +114,11 @@
   position: absolute;
   left: 12px;
   bottom: 34px;
-  background-color: rgba(40, 44, 63, 0.78);
+  background-color: rgba(31, 34, 46, 0.78);
   color: var(--color-white);
   font-size: 10px;
   font-weight: var(--fw-bold);
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   pointer-events: none;
   z-index: 2;
@@ -132,15 +132,18 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
   background-color: rgba(255, 255, 255, 0.94);
   color: var(--color-text-primary);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  box-shadow: 0 2px 8px rgba(40, 44, 63, 0.16);
+  letter-spacing: 0;
+  box-shadow: 0 2px 8px rgba(31, 34, 46, 0.16);
+}
+
+.pdp-gallery-track.single-photo ~ .pdp-reel-btn {
+  bottom: 12px;
 }
 
 .pdp-reel-btn:hover {
@@ -164,12 +167,8 @@
 
   .pdp-gallery-item {
     max-height: none;
-    border: 1px solid #eaeaec;
-    border-radius: 2px;
-  }
-
-  .pdp-gallery-item img {
-    object-position: 50% 10%;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
   }
 
   .pdp-gallery-item:hover img {
@@ -181,10 +180,11 @@
     display: none;
   }
 
-  .pdp-reel-btn {
+  .pdp-reel-btn,
+  .pdp-gallery-track.single-photo ~ .pdp-reel-btn {
     bottom: 14px;
     right: 14px;
-    font-size: 11px;
+    font-size: 11.5px;
     padding: 6px 12px;
   }
 }
@@ -211,16 +211,16 @@
 }
 
 .pdp-brand {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: var(--fw-extrabold);
   color: var(--color-text-primary);
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 @media (min-width: 768px) {
   .pdp-brand {
-    font-size: 22px;
+    font-size: 21px;
   }
 }
 
@@ -229,13 +229,14 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  border: 1px solid #d4d5d9;
+  padding: 5px 11px;
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: var(--fw-bold);
   color: var(--color-text-secondary);
   background-color: var(--color-bg);
+  transition: border-color var(--ease-fast), color var(--ease-fast);
 }
 
 .pdp-share-btn:hover {
@@ -244,11 +245,11 @@
 }
 
 .pdp-name {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: var(--fw-regular);
   color: var(--color-text-secondary);
   margin-top: 3px;
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
 @media (min-width: 768px) {
@@ -268,7 +269,7 @@
 
 .pdp-divider {
   height: 1px;
-  background-color: #eaeaec;
+  background-color: var(--color-border);
   margin: 14px 0;
   border: 0;
 }
@@ -285,10 +286,11 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .pdp-price-selling {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: var(--fw-extrabold);
   color: var(--color-text-primary);
   white-space: nowrap;
@@ -347,25 +349,22 @@
 }
 
 .size-heading {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: var(--fw-extrabold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
   .size-heading {
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
 }
 
 .size-chart-trigger {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: var(--fw-bold);
   color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
@@ -386,11 +385,11 @@
 }
 
 .size-circle-btn {
-  min-width: 42px;
-  height: 42px;
-  padding: 0 11px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid #d4d5d9;
+  border: 1px solid var(--color-border-strong);
   background-color: var(--color-bg);
   font-size: 13px;
   font-weight: var(--fw-bold);
@@ -405,13 +404,18 @@
   .size-circle-btn {
     min-width: 48px;
     height: 48px;
-    padding: 0 13px;
-    font-size: 14px;
+    padding: 0 14px;
+    font-size: 13.5px;
   }
 }
 
-.size-circle-btn:hover {
+.size-circle-btn:hover:not(:disabled) {
   border-color: var(--color-accent);
+}
+
+.size-circle-btn:disabled {
+  border-color: var(--color-border);
+  text-decoration: line-through;
 }
 
 .size-circle-btn.active {
@@ -423,7 +427,7 @@
 
 .size-error-msg {
   margin-top: 7px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: var(--fw-bold);
   color: var(--color-danger);
 }
@@ -440,19 +444,12 @@
 
 .pdp-fit-note {
   margin-top: 10px;
-  padding: 8px 10px;
-  background-color: #f5f5f6;
-  border-radius: 3px;
-  font-size: 12px;
+  padding: 9px 12px;
+  background-color: var(--color-bg-soft);
+  border-radius: 8px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--color-text-secondary);
-}
-
-@media (min-width: 768px) {
-  .pdp-fit-note {
-    font-size: 12.5px;
-    padding: 9px 12px;
-  }
 }
 
 /* 5. Action Buttons */
@@ -465,9 +462,17 @@
 
 .pdp-cta-row .btn {
   min-width: 0;
-  height: 42px;
-  padding: 0 10px;
-  font-size: 12px;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  border-radius: 10px;
+}
+
+.pdp-cta-row .btn svg,
+.pdp-mobile-bar .btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
@@ -479,7 +484,6 @@
   .pdp-cta-row .btn {
     height: 46px;
     padding: 0 18px;
-    font-size: 13px;
   }
 }
 
@@ -487,8 +491,9 @@
   margin-top: 10px;
   border-color: #25d366;
   color: #128c7e;
-  height: 40px;
-  font-size: 11.5px;
+  height: 42px;
+  font-size: 12.5px;
+  border-radius: 10px;
 }
 
 .pdp-whatsapp-btn:hover {
@@ -497,10 +502,10 @@
 
 /* 6. Live Pincode Delivery & Weight Estimator */
 .delivery-box {
-  border: 1px solid #eaeaec;
-  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   padding: 14px;
-  background-color: #fafbfc;
+  background-color: var(--color-bg);
 }
 
 @media (min-width: 768px) {
@@ -510,10 +515,9 @@
 }
 
 .delivery-box-title {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: var(--fw-extrabold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -523,8 +527,8 @@
 
 .pincode-input-row {
   display: flex;
-  border: 1px solid #d4d5d9;
-  border-radius: 3px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
   background-color: var(--color-bg);
   overflow: hidden;
   width: 100%;
@@ -535,22 +539,20 @@
   flex: 1;
   min-width: 0;
   height: 38px;
-  padding: 0 11px;
+  padding: 0 12px;
   border: none;
   outline: none;
   font-size: 13px;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.06em;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
 }
 
 .pincode-input-row button {
   flex-shrink: 0;
   padding: 0 14px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: var(--fw-bold);
-  text-transform: uppercase;
   color: var(--color-accent);
-  letter-spacing: 0.04em;
 }
 
 .pincode-result {
@@ -559,7 +561,7 @@
   flex-direction: column;
   gap: 6px;
   font-size: 12.5px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .pincode-result-line {
@@ -572,84 +574,64 @@
 .pincode-promises {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed #d4d5d9;
+  border-top: 1px dashed var(--color-border-strong);
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--color-text-secondary);
 }
 
-/* 7. Myntra-Style Product Details & 2-Column Specifications Table */
+/* 7. Myntra-Style Product Details & Rounded Specifications Card */
 .pdp-section-heading {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: var(--fw-extrabold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   color: var(--color-text-primary);
   margin-bottom: 8px;
 }
 
-@media (min-width: 768px) {
-  .pdp-section-heading {
-    font-size: 14px;
-    margin-bottom: 10px;
-  }
-}
-
 .pdp-description {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--color-text-secondary);
-  line-height: 1.58;
+  line-height: 1.6;
   margin-bottom: 16px;
-}
-
-@media (min-width: 768px) {
-  .pdp-description {
-    font-size: 14px;
-    line-height: 1.65;
-    margin-bottom: 20px;
-  }
 }
 
 .specs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
+  gap: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  background-color: var(--color-bg);
 }
 
 @media (min-width: 768px) {
   .specs-grid {
-    gap: 14px 20px;
+    gap: 16px 20px;
+    padding: 18px 20px;
   }
 }
 
 .spec-cell {
   min-width: 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eaeaec;
 }
 
 .spec-label {
-  font-size: 10.5px;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-size: 12.5px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
 }
 
 .spec-value {
-  font-size: 13px;
-  font-weight: var(--fw-semibold);
-  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: var(--fw-regular);
+  color: var(--color-text-secondary);
   margin-top: 2px;
   word-break: break-word;
-}
-
-@media (min-width: 768px) {
-  .spec-value {
-    font-size: 13.5px;
-  }
 }
 
 /* 8. Size Chart Table inside Modal */
@@ -662,16 +644,14 @@
 .size-table th,
 .size-table td {
   padding: 9px 10px;
-  border: 1px solid #eaeaec;
+  border: 1px solid var(--color-border);
   text-align: center;
 }
 
 .size-table th {
-  background-color: #f5f5f6;
+  background-color: var(--color-bg-soft);
   font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
 }
 
 /* 9. Full-Screen Image Lightbox */
@@ -695,7 +675,7 @@
   max-width: 94vw;
   max-height: 80vh;
   object-fit: contain;
-  border-radius: 3px;
+  border-radius: 8px;
 }
 
 .lightbox-close {
@@ -745,8 +725,8 @@
   right: 0;
   bottom: 0;
   background-color: var(--color-bg);
-  border-top: 1px solid #eaeaec;
-  box-shadow: 0 -2px 10px rgba(40, 44, 63, 0.08);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -2px 12px rgba(31, 34, 46, 0.08);
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
@@ -756,9 +736,10 @@
 
 .pdp-mobile-bar .btn {
   min-width: 0;
-  height: 42px;
+  height: 44px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: 13.5px;
+  border-radius: 10px;
 }
 
 @media (min-width: 1024px) {
@@ -784,7 +765,7 @@
 
 .pdp-color-current {
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   color: var(--color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -842,26 +823,8 @@
   border-radius: 6px;
 }
 
-.pdp-color-card:hover .pdp-color-thumb {
+.pdp-color-card:hover:not(.is-active) .pdp-color-thumb {
   border-color: var(--color-text-primary);
-}
-
-.pdp-color-card.is-active .pdp-color-thumb {
-  border: 2px solid var(--color-accent);
-  box-shadow: 0 2px 8px rgba(255, 63, 108, 0.18);
-}
-
-.pdp-color-card.is-active .pdp-color-label {
-  color: var(--color-text-primary);
-  font-weight: 600;
-}
-
-.pdp-color-label {
-  display: block;
-  width: 100%;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.25;
 }
 
 .pdp-color-card.is-oos .pdp-color-thumb {
@@ -873,15 +836,33 @@
   filter: grayscale(40%);
 }
 
+.pdp-color-card.is-active .pdp-color-thumb {
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 2px 8px rgba(255, 63, 108, 0.18);
+}
+
+.pdp-color-card.is-active .pdp-color-label {
+  color: var(--color-text-primary);
+  font-weight: var(--fw-bold);
+}
+
+.pdp-color-label {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+}
+
 .pdp-color-oos-tag {
   position: absolute;
   left: 3px;
   right: 3px;
   bottom: 3px;
   background-color: rgba(31, 34, 46, 0.84);
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 9px;
-  font-weight: 600;
+  font-weight: var(--fw-bold);
   line-height: 1.3;
   padding: 1px 0;
   border-radius: 4px;
@@ -906,4 +887,3 @@
     font-size: 11.5px;
   }
 }
-
