@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RITAM — The Art of Modern Menswear</title>
+  <meta name="description" content="RITAM (ऋतम् — Cosmic Order). Explore our live in-store men's clothing catalog, check available sizes, and reserve or book your order online." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070707',
+            charcoal: '#111111',
+            surface: '#171717',
+            ivory: '#F5F1E8',
+            gold: '#D4B06A',
+            muted: '#9A958B'
+          },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #070707; color: #F5F1E8; font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .ritam-wordmark { font-family: 'Bodoni Moda', Georgia, serif; letter-spacing: 0.14em; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton {
+      background: linear-gradient(90deg, #121212 25%, #1d1d1d 50%, #121212 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal border-b border-white/10 text-[11px] tracking-[0.22em] uppercase text-center py-2 px-4 text-gold/90">
+    ऋतम् &nbsp;•&nbsp; Live In-Store Stock &nbsp;•&nbsp; Reserve Online &amp; Try In-Store
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex flex-col leading-none">
+        <span class="ritam-wordmark text-2xl sm:text-3xl font-bold text-ivory">RITAM</span>
+        <span class="text-[8px] sm:text-[9px] tracking-[0.28em] text-muted uppercase mt-0.5">The Art of Modern Menswear</span>
+      </a>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex items-center flex-1 max-w-md mx-6 relative">
+        <input id="desktopSearch" type="text" placeholder="Search shirts, jackets, boxy fit, SKU..."
+          class="w-full bg-charcoal border border-white/15 rounded-full py-2 pl-10 pr-4 text-sm text-ivory placeholder:text-muted focus:outline-none focus:border-gold transition" />
+        <svg class="w-4 h-4 text-muted absolute left-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="refreshBtn" title="Refresh Live Stock"
+          class="p-2.5 rounded-full border border-white/10 hover:border-gold/60 text-muted hover:text-gold transition">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+
+        <button id="openBagBtn"
+          class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory text-obsidian hover:bg-gold transition text-xs font-semibold tracking-wider uppercase">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="bagCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] rounded-full bg-obsidian text-ivory font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input id="mobileSearch" type="text" placeholder="Search shirts, jackets, color, SKU..."
+          class="w-full bg-charcoal border border-white/15 rounded-full py-2 pl-10 pr-4 text-sm text-ivory placeholder:text-muted focus:outline-none focus:border-gold transition" />
+        <svg class="w-4 h-4 text-muted absolute left-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,176,106,0.14),transparent_60%)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center relative">
+      <p class="font-devanagari text-2xl sm:text-3xl text-gold tracking-wide mb-1">ऋतम्</p>
+      <p class="text-[10px] sm:text-xs tracking-[0.42em] uppercase text-muted mb-6">Cosmic Order</p>
+      <h1 class="ritam-wordmark text-5xl sm:text-7xl font-bold text-ivory leading-none mb-4">RITAM</h1>
+      <p class="text-xs sm:text-sm tracking-[0.34em] uppercase text-ivory/80 mb-6">The Art of Modern Menswear</p>
+      <p class="max-w-xl mx-auto text-sm text-muted leading-relaxed mb-8">
+        Check every live article available in our store before you visit. Filter by category or size, reserve your favorite pieces for store pickup, or book home delivery directly.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#catalog" class="px-7 py-3 bg-ivory text-obsidian text-xs font-semibold tracking-[0.2em] uppercase hover:bg-gold transition">
+          Explore Collection
+        </a>
+        <a id="heroWhatsappBtn" href="#" target="_blank"
+          class="px-7 py-3 border border-white/20 text-ivory text-xs font-medium tracking-[0.2em] uppercase hover:border-gold hover:text-gold transition">
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <!-- Store Trust Strip -->
+      <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mt-10 pt-8 border-t border-white/10 text-[11px] sm:text-xs text-muted">
+        <div>
+          <span class="block text-ivory font-medium">Live Inventory</span>
+          <span>Updated Daily</span>
+        </div>
+        <div>
+          <span class="block text-ivory font-medium">Store Pickup</span>
+          <span>Reserve &amp; Try</span>
+        </div>
+        <div>
+          <span class="block text-ivory font-medium">Direct Booking</span>
+          <span>Zero Extra Fees</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Category Bar -->
+    <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-5"></div>
+
+    <!-- Filters & Sort Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
+      <div class="flex flex-wrap items-center gap-2">
+        <button data-tag="All" class="tag-btn px-3 py-1.5 text-xs rounded-full border border-gold bg-gold/15 text-gold transition">All</button>
+        <button data-tag="New Arrival" class="tag-btn px-3 py-1.5 text-xs rounded-full border border-white/15 text-muted hover:text-ivory transition">New Arrival</button>
+        <button data-tag="Trending" class="tag-btn px-3 py-1.5 text-xs rounded-full border border-white/15 text-muted hover:text-ivory transition">Trending</button>
+        <button data-tag="Bestseller" class="tag-btn px-3 py-1.5 text-xs rounded-full border border-white/15 text-muted hover:text-ivory transition">Bestseller</button>
+        <label class="inline-flex items-center gap-1.5 text-xs text-muted ml-2 cursor-pointer select-none">
+          <input id="inStockOnly" type="checkbox" class="accent-gold rounded" />
+          <span>In Stock Only</span>
+        </label>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <span id="itemCount" class="text-xs text-muted">Loading...</span>
+        <select id="sizeFilter" class="bg-charcoal border border-white/15 text-xs text-ivory rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-gold">
+          <option value="All">All Sizes</option>
+          <option value="S">Size S</option>
+          <option value="M">Size M</option>
+          <option value="L">Size L</option>
+          <option value="XL">Size XL</option>
+          <option value="XXL">Size XXL</option>
+          <option value="28">Waist 28</option>
+          <option value="30">Waist 30</option>
+          <option value="32">Waist 32</option>
+          <option value="34">Waist 34</option>
+          <option value="36">Waist 36</option>
+          <option value="38">Waist 38</option>
+        </select>
+        <select id="sortSelect" class="bg-charcoal border border-white/15 text-xs text-ivory rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-gold">
+          <option value="newest">Newest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="space-y-3"><div class="aspect-[3/4] rounded-xl skeleton"></div><div class="h-4 w-3/4 rounded skeleton"></div><div class="h-4 w-1/2 rounded skeleton"></div></div>
+      <div class="space-y-3"><div class="aspect-[3/4] rounded-xl skeleton"></div><div class="h-4 w-3/4 rounded skeleton"></div><div class="h-4 w-1/2 rounded skeleton"></div></div>
+      <div class="space-y-3"><div class="aspect-[3/4] rounded-xl skeleton"></div><div class="h-4 w-3/4 rounded skeleton"></div><div class="h-4 w-1/2 rounded skeleton"></div></div>
+      <div class="space-y-3"><div class="aspect-[3/4] rounded-xl skeleton"></div><div class="h-4 w-3/4 rounded skeleton"></div><div class="h-4 w-1/2 rounded skeleton"></div></div>
+  </div>
+<!-- Product Grid -->
+    <div id="productGrid" class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+    <!-- Empty / Error State -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 border border-white/10 rounded-2xl bg-charcoal/50">
+      <p class="font-devanagari text-2xl text-gold mb-2">ऋतम्</p>
+      <h3 id="emptyTitle" class="text-lg font-medium text-ivory mb-2">No articles found</h3>
+      <p id="emptyDesc" class="text-sm text-muted max-w-md mx-auto mb-6">Try changing your search or filter, or refresh to check the latest store drops.</p>
+      <button id="resetFiltersBtn" class="px-5 py-2.5 rounded-full bg-ivory text-obsidian text-xs font-semibold tracking-wider uppercase hover:bg-gold transition">
+        Show All Items
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-charcoal mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="ritam-wordmark text-3xl font-bold text-ivory">RITAM</div>
+        <p class="font-devanagari text-sm text-gold mt-1">ऋतम् — Cosmic Order</p>
+        <p class="text-xs text-muted mt-3 leading-relaxed">
+          Curated modern menswear. Browse live in-store pieces online before visiting our store.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-ivory mb-3">Visit Our Store</h4>
+        <p id="footerAddress" class="text-sm text-muted leading-relaxed"></p>
+        <p id="footerHours" class="text-xs text-gold/90 mt-2"></p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-ivory mb-3">Direct Connect</h4>
+        <div class="space-y-2 text-sm text-muted">
+          <p>WhatsApp Orders: <a id="footerPhone" href="#" target="_blank" class="text-ivory hover:text-gold transition"></a></p>
+          <p id="footerInstaWrap" class="hidden">Instagram: <a id="footerInsta" href="#" target="_blank" class="text-ivory hover:text-gold transition"></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-muted">
+      © <span id="year"></span> RITAM Menswear. All rights reserved.
+    </div>
+  </footer>
+
+   <!-- Product Detail Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-charcoal border border-white/15 rounded-2xl shadow-2xl">
+      <button id="closeProductModal" class="sticky top-3 float-right mr-3 z-20 w-9 h-9 rounded-full bg-obsidian/90 border border-white/20 flex items-center justify-center text-ivory hover:border-gold hover:text-gold transition">
+        ✕
+      </button>
+      <div id="productModalBody" class="clear-both grid grid-cols-1 md:grid-cols-2 gap-6 p-4 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag & Booking Drawer -->
+  <div id="bagDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-charcoal h-full border-l border-white/15 flex flex-col">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold tracking-[0.18em] uppercase text-ivory">Your Bag</h3>
+          <p class="text-[11px] text-muted">Reserve for store pickup or home delivery</p>
+        </div>
+        <button id="closeBagBtn" class="w-8 h-8 rounded-full border border-white/15 text-muted hover:text-ivory flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="bagContent" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+
+      <div id="bagFooter" class="hidden p-5 border-t border-white/10 bg-obsidian/80 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Estimated Total</span>
+          <span id="bagTotal" class="text-lg font-semibold text-gold">₹0</span>
+        </div>
+        <button id="proceedCheckoutBtn" class="w-full py-3.5 rounded-xl bg-ivory text-obsidian text-xs font-semibold tracking-[0.2em] uppercase hover:bg-gold transition">
+          Proceed to Book Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-full bg-ivory text-obsidian text-xs font-semibold tracking-wide shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // RITAM STORE CONFIGURATION (SIRF YAHAN APNI DETAILS UPDATE KAREIN)
+    // =========================================================================
+    const CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbxzxxdywswJ-QofahFv3E-RLOZpDcfdQHKW5td8dccz5gly9qAj5G-WjTepcr_L8bYOSQ/exec',
+      WHATSAPP_NUMBER: '91XXXXXXXXXX', // Apna 10-digit WhatsApp number '91' ke saath likhein (e.g., '919876543210')
+      STORE_ADDRESS: 'RITAM Men\'s Clothing Store, Kaithal, Haryana',
+      STORE_HOURS: 'Open Daily: 10:00 AM – 9:00 PM',
+      INSTAGRAM_HANDLE: '' // Optional: jaise 'ritam.menswear'
+    };
+    // =========================================================================
+
+    const state = {
+      products: [],
+      filtered: [],
+      category: 'All',
+      tag: 'All',
+      size: 'All',
+      search: '',
+      inStockOnly: false,
+      sort: 'newest',
+      bag: JSON.parse(localStorage.getItem('ritam_bag_v1') || '[]'),
+      checkoutMode: false,
+      lastOrder: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatINR(num) {
+      const n = Number(num) || 0;
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function saveBag() {
+      localStorage.setItem('ritam_bag_v1', JSON.stringify(state.bag));
+      updateBagBadge();
+    }
+
+    function updateBagBadge() {
+      const count = state.bag.reduce((sum, item) => sum + item.qty, 0);
+      $('bagCount').textContent = count;
+    }
+
+    function getFallbackImage(name) {
+      const label = encodeURIComponent((name || 'RITAM').slice(0, 26));
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <rect width="600" height="800" fill="#141414"/>
+          <text x="50%" y="46%" fill="#D4B06A" font-family="Georgia,serif" font-size="44" text-anchor="middle" letter-spacing="8">RITAM</text>
+          <text x="50%" y="53%" fill="#777" font-family="sans-serif" font-size="16" text-anchor="middle">${decodeURIComponent(label)}</text>
+        </svg>`
+      )}`;
+    }
+
+    function getWhatsappUrl(text) {
+      const num = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
+      if (!num || num.includes('X') || num.length < 10) {
+        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+      }
+      return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+    }
+
+    function initStoreMeta() {
+      $('year').textContent = new Date().getFullYear();
+      $('footerAddress').textContent = CONFIG.STORE_ADDRESS;
+      $('footerHours').textContent = CONFIG.STORE_HOURS;
+
+      const cleanNum = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
+      const displayNum = cleanNum.length >= 10 ? '+' + cleanNum : 'Update Number in Code';
+      $('footerPhone').textContent = displayNum;
+      $('footerPhone').href = getWhatsappUrl('Hi RITAM! I saw your website and want to check a menswear item.');
+      $('heroWhatsappBtn').href = getWhatsappUrl('Hi RITAM! I want to check available menswear articles at your store.');
+
+      if (CONFIG.INSTAGRAM_HANDLE) {
+        $('footerInstaWrap').classList.remove('hidden');
+        $('footerInsta').textContent = '@' + CONFIG.INSTAGRAM_HANDLE.replace(/^@/, '');
+        $('footerInsta').href = 'https://instagram.com/' + CONFIG.INSTAGRAM_HANDLE.replace(/^@/, '');
+      }
+    }
+
+    async function fetchProducts() {
+      $('loadingGrid').classList.remove('hidden');
+      $('productGrid').classList.add('hidden');
+      $('emptyState').classList.add('hidden');
+      $('refreshIcon').classList.add('animate-spin');
+
+      try {
+        const res = await fetch(CONFIG.API_URL + '?t=' + Date.now());
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        state.products = Array.isArray(data.products) ? data.products : [];
+        buildCategories();
+        applyFilters();
+      } catch (err) {
+        console.error(err);
+        $('loadingGrid').classList.add('hidden');
+        $('emptyTitle').textContent = 'Could not load live inventory';
+        $('emptyDesc').textContent = 'Please check your internet connection and tap refresh.';
+        $('emptyState').classList.remove('hidden');
+        $('itemCount').textContent = 'Offline';
+      } finally {
+        $('refreshIcon').classList.remove('animate-spin');
+      }
+    }
+
+    function buildCategories() {
+      const cats = ['All'];
+      state.products.forEach((p) => {
+        if (p.category && !cats.includes(p.category)) cats.push(p.category);
+      });
+      const bar = $('categoryBar');
+      bar.innerHTML = cats.map((c) => {
+        const active = state.category === c;
+        return `<button data-cat="${escapeHtml(c)}" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs tracking-wider uppercase transition border ${
+          active
+            ? 'bg-ivory text-obsidian border-ivory font-semibold'
+            : 'bg-charcoal text-muted border-white/10 hover:border-gold/50 hover:text-ivory'
+        }">${escapeHtml(c)}</button>`;
+      }).join('');
+
+      bar.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          buildCategories();
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.products.filter((p) => {
+        if (state.category !== 'All' && p.category !== state.category) return false;
+        if (state.tag !== 'All' && !(p.tags || []).some((t) => t.toLowerCase() === state.tag.toLowerCase())) return false;
+        if (state.size !== 'All' && !(p.sizes || []).includes(state.size)) return false;
+        if (state.inStockOnly && String(p.stock).toLowerCase() === 'out of stock') return false;
+        if (q) {
+          const hay = [p.name, p.sku, p.category, p.fit, p.fabric, p.color, p.description, ...(p.tags || [])]
+            .join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => (a.price || 0) - (b.price || 0));
+      if (state.sort === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+
+      state.filtered = list;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      $('loadingGrid').classList.add('hidden');
+      const grid = $('productGrid');
+      const empty = $('emptyState');
+
+      $('itemCount').textContent = `${state.filtered.length} ${state.filtered.length === 1 ? 'Article' : 'Articles'}`;
+
+      if (!state.filtered.length) {
+        grid.classList.add('hidden');
+        if (state.products.length === 0) {
+          $('emptyTitle').textContent = 'New Collection Dropping Soon';
+          $('emptyDesc').textContent = 'No articles have been listed in the inventory sheet yet. Submit your first article in the RITAM Google Form and tap Refresh.';
+        } else {
+          $('emptyTitle').textContent = 'No matching articles found';
+          $('emptyDesc').textContent = 'Try clearing your search or choosing a different category/size.';
+        }
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = state.filtered.map((p) => {
+        const img = (p.images && p.images[0]) ? p.images[0] : getFallbackImage(p.name);
+        const fallback = getFallbackImage(p.name);
+        const isOut = String(p.stock).toLowerCase() === 'out of stock';
+        const isLow = String(p.stock).toLowerCase() === 'low stock';
+        const discount = p.mrp > p.price && p.price > 0 ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        const primaryTag = (p.tags && p.tags[0]) ? p.tags[0] : '';
+
+        return `
+          <article onclick="openProductModal(${p.id})"
+            class="group cursor-pointer bg-charcoal border border-white/10 hover:border-gold/50 rounded-2xl overflow-hidden transition flex flex-col">
+            <div class="relative aspect-[3/4] bg-surface overflow-hidden">
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" loading="lazy"
+                onerror="this.onerror=null;this.src='${fallback}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isOut ? 'opacity-45 grayscale' : ''}" />
+
+              <div class="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
+                ${primaryTag ? `<span class="px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-obsidian/85 text-gold border border-gold/30">${escapeHtml(primaryTag)}</span>` : ''}
+                ${discount > 0 ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-ivory text-obsidian w-fit">-${discount}%</span>` : ''}
+              </div>
+
+              ${isOut ? `<div class="absolute inset-0 flex items-center justify-center"><span class="px-3 py-1 bg-obsidian/90 border border-white/20 text-[11px] tracking-[0.2em] uppercase text-ivory">Out of Stock</span></div>` : ''}
+              ${isLow ? `<span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 text-[10px] rounded-full bg-amber-500/90 text-obsidian font-semibold">Low Stock</span>` : ''}
+            </div>
+
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-muted mb-1">
+                <span class="truncate">${escapeHtml(p.category)}</span>
+                <span class="shrink-0">${escapeHtml(p.sku)}</span>
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-medium text-ivory line-clamp-2 leading-snug mb-1.5 group-hover:text-gold transition">
+                ${escapeHtml(p.name)}
+              </h3>
+              <p class="text-[11px] text-muted truncate mb-3">
+                ${[p.fit, p.fabric, p.color].filter(Boolean).map(escapeHtml).join(' • ')}
+              </p>
+
+              <div class="mt-auto">
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="text-base font-semibold text-ivory">${formatINR(p.price)}</span>
+                  ${p.mrp > p.price ? `<span class="text-xs text-muted line-through">${formatINR(p.mrp)}</span>` : ''}
+                </div>
+                ${(p.sizes && p.sizes.length) ? `
+                  <div class="flex flex-wrap gap-1">
+                    ${p.sizes.slice(0, 5).map((s) => `<span class="px-1.5 py-0.5 text-[10px] border border-white/15 rounded text-muted">${escapeHtml(s)}</span>`).join('')}
+                    ${p.sizes.length > 5 ? `<span class="text-[10px] text-muted px-1">+${p.sizes.length - 5}</span>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+                  }
+
+    let modalSelectedSize = '';
+    let modalCurrentImage = 0;
+
+    window.openProductModal = function(productId) {
+      const p = state.products.find((item) => item.id === productId);
+      if (!p) return;
+
+      const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Free Size'];
+      modalSelectedSize = sizes[0];
+      modalCurrentImage = 0;
+
+      const imgs = (p.images && p.images.length) ? p.images : [getFallbackImage(p.name)];
+      const fallback = getFallbackImage(p.name);
+      const isOut = String(p.stock).toLowerCase() === 'out of stock';
+      const discount = p.mrp > p.price && p.price > 0 ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+
+      $('productModalBody').innerHTML = `
+        <div class="space-y-3">
+          <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-surface border border-white/10">
+            <img id="modalMainImg" src="${escapeHtml(imgs[0])}" alt="${escapeHtml(p.name)}"
+              onerror="this.onerror=null;this.src='${fallback}';"
+              class="w-full h-full object-cover" />
+          </div>
+          ${imgs.length > 1 ? `
+            <div class="flex gap-2 overflow-x-auto no-scrollbar">
+              ${imgs.map((src, i) => `
+                <button onclick="switchModalImage(${i}, '${escapeHtml(src)}')"
+                  class="thumb-btn w-16 h-20 shrink-0 rounded-lg overflow-hidden border ${i === 0 ? 'border-gold' : 'border-white/15 opacity-70'}">
+                  <img src="${escapeHtml(src)}" onerror="this.onerror=null;this.src='${fallback}';" class="w-full h-full object-cover" />
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between text-xs text-muted uppercase tracking-wider mb-2">
+            <span>${escapeHtml(p.category)}</span>
+            <span>SKU: ${escapeHtml(p.sku)}</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-semibold text-ivory leading-snug mb-2">${escapeHtml(p.name)}</h2>
+
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-2xl font-bold text-gold">${formatINR(p.price)}</span>
+            ${p.mrp > p.price ? `<span class="text-sm text-muted line-through">${formatINR(p.mrp)}</span>` : ''}
+            ${discount > 0 ? `<span class="px-2 py-0.5 text-xs font-semibold rounded bg-ivory text-obsidian">${discount}% OFF</span>` : ''}
+          </div>
+
+          <!-- Specs Grid -->
+          <div class="grid grid-cols-2 gap-2.5 p-3.5 rounded-xl bg-obsidian/70 border border-white/10 text-xs mb-5">
+            <div><span class="text-muted block">Fit</span><span class="text-ivory font-medium">${escapeHtml(p.fit || 'Standard')}</span></div>
+            <div><span class="text-muted block">Fabric</span><span class="text-ivory font-medium">${escapeHtml(p.fabric || 'Premium Blend')}</span></div>
+            <div><span class="text-muted block">Color</span><span class="text-ivory font-medium">${escapeHtml(p.color || 'As Shown')}</span></div>
+            <div><span class="text-muted block">Availability</span>
+              <span class="font-medium ${isOut ? 'text-red-400' : 'text-emerald-400'}">${escapeHtml(p.stock || 'In Stock')}</span>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="mb-5">
+            <span class="block text-xs uppercase tracking-wider text-muted mb-2">Select Size</span>
+            <div class="flex flex-wrap gap-2" id="modalSizes">
+              ${sizes.map((s, idx) => `
+                <button type="button" onclick="selectModalSize(this, '${escapeHtml(s)}')"
+                  class="size-pill min-w-[44px] px-3 py-2 rounded-lg text-xs font-medium border transition ${
+                    idx === 0 ? 'bg-ivory text-obsidian border-ivory' : 'border-white/15 text-ivory hover:border-gold'
+                  }">${escapeHtml(s)}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${p.description ? `
+            <div class="mb-6">
+              <span class="block text-xs uppercase tracking-wider text-muted mb-1.5">Styling Note &amp; Details</span>
+              <p class="text-sm text-ivory/80 leading-relaxed whitespace-pre-line">${escapeHtml(p.description)}</p>
+            </div>
+          ` : ''}
+
+          <div class="mt-auto space-y-2.5 pt-2">
+            <button ${isOut ? 'disabled' : ''} onclick="addToBagFromModal(${p.id})"
+              class="w-full py-3.5 rounded-xl text-xs font-semibold tracking-[0.2em] uppercase transition ${
+                isOut ? 'bg-white/10 text-muted cursor-not-allowed' : 'bg-ivory text-obsidian hover:bg-gold'
+              }">
+              ${isOut ? 'Currently Out of Stock' : 'Add to Bag'}
+            </button>
+
+            ${!isOut ? `
+              <button onclick="instantWhatsApp(${p.id})"
+                class="w-full py-3 rounded-xl border border-gold/50 text-gold text-xs font-semibold tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition">
+                Instant Book on WhatsApp
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      $('productModal').classList.remove('hidden');
+      $('productModal').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.switchModalImage = function(idx, src) {
+      $('modalMainImg').src = src;
+      document.querySelectorAll('.thumb-btn').forEach((b, i) => {
+        b.className = `thumb-btn w-16 h-20 shrink-0 rounded-lg overflow-hidden border ${i === idx ? 'border-gold' : 'border-white/15 opacity-70'}`;
+      });
+    };
+
+    window.selectModalSize = function(btn, size) {
+      modalSelectedSize = size;
+      document.querySelectorAll('.size-pill').forEach((b) => {
+        b.className = 'size-pill min-w-[44px] px-3 py-2 rounded-lg text-xs font-medium border border-white/15 text-ivory hover:border-gold transition';
+      });
+      btn.className = 'size-pill min-w-[44px] px-3 py-2 rounded-lg text-xs font-medium border bg-ivory text-obsidian border-ivory transition';
+    };
+
+    window.addToBagFromModal = function(productId) {
+      const p = state.products.find((item) => item.id === productId);
+      if (!p) return;
+      const key = `${p.id}_${modalSelectedSize}`;
+      const existing = state.bag.find((i) => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({
+          key,
+          id: p.id,
+          sku: p.sku,
+          name: p.name,
+          price: p.price,
+          size: modalSelectedSize,
+          image: (p.images && p.images[0]) || '',
+          qty: 1
+        });
+      }
+      saveBag();
+      closeProductModal();
+      showToast('Added to Bag');
+    };
+
+    window.instantWhatsApp = function(productId) {
+      const p = state.products.find((item) => item.id === productId);
+      if (!p) return;
+      const msg =
+        `Hello RITAM! I want to book/reserve this article:\n\n` +
+        `• Product: ${p.name}\n` +
+        `• SKU: ${p.sku}\n` +
+        `• Size: ${modalSelectedSize}\n` +
+        `• Price: ${formatINR(p.price)}\n\n` +
+        `Please confirm availability.`;
+      window.open(getWhatsappUrl(msg), '_blank');
+    };
+
+function closeProductModal() {
+      $('productModal').classList.add('hidden');
+      $('productModal').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openBagDrawer() {
+      state.checkoutMode = false;
+      state.lastOrder = null;
+      renderBagDrawer();
+      $('bagDrawer').classList.remove('hidden');
+      $('bagDrawer').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBagDrawer() {
+      $('bagDrawer').classList.add('hidden');
+      $('bagDrawer').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    window.updateBagQty = function(key, delta) {
+      const idx = state.bag.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      state.bag[idx].qty += delta;
+      if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+      saveBag();
+      renderBagDrawer();
+    };
+
+    function getBagTotal() {
+      return state.bag.reduce((sum, i) => sum + (Number(i.price) || 0) * i.qty, 0);
+    }
+
+    function renderBagDrawer() {
+      const body = $('bagContent');
+      const footer = $('bagFooter');
+
+      if (state.lastOrder) {
+        footer.classList.add('hidden');
+        const o = state.lastOrder;
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl">✓</div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-gold">Order Booked</p>
+              <h4 class="text-xl font-semibold text-ivory mt-1">${escapeHtml(o.orderId)}</h4>
+              <p class="text-xs text-muted mt-2">Your request is saved with RITAM Store. Send it on WhatsApp for instant confirmation.</p>
+            </div>
+            <div class="text-left p-4 rounded-xl bg-obsidian/70 border border-white/10 text-xs space-y-1.5 text-muted">
+              <p><strong class="text-ivory">Name:</strong> ${escapeHtml(o.customerName)}</p>
+              <p><strong class="text-ivory">Phone:</strong> ${escapeHtml(o.phone)}</p>
+              <p><strong class="text-ivory">Mode:</strong> ${escapeHtml(o.orderType)}</p>
+              <p><strong class="text-ivory">Items:</strong> ${escapeHtml(o.itemsSummary)}</p>
+              <p><strong class="text-gold">Total:</strong> ${formatINR(o.total)}</p>
+            </div>
+            <a href="${o.waLink}" target="_blank"
+              class="block w-full py-3.5 rounded-xl bg-emerald-500 text-obsidian text-xs font-bold tracking-[0.18em] uppercase hover:bg-emerald-400 transition">
+              Send Order on WhatsApp
+            </a>
+            <button onclick="closeBagDrawer()" class="w-full py-2.5 text-xs text-muted hover:text-ivory">Continue Browsing</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.bag.length) {
+        footer.classList.add('hidden');
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <p class="font-devanagari text-2xl text-gold">ऋतम्</p>
+            <p class="text-sm text-ivory">Your bag is empty</p>
+            <p class="text-xs text-muted">Select an article and size to reserve or order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.checkoutMode) {
+        footer.classList.add('hidden');
+        const total = getBagTotal();
+        body.innerHTML = `
+          <button onclick="state.checkoutMode=false;renderBagDrawer();" class="text-xs text-gold hover:underline">← Back to Bag</button>
+          <h4 class="text-base font-semibold text-ivory">Booking Details</h4>
+          <form id="checkoutForm" class="space-y-4">
+            <div>
+              <label class="block text-xs text-muted mb-1">Your Full Name *</label>
+              <input name="customerName" required type="text" placeholder="Enter your name"
+                class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">WhatsApp / Mobile Number *</label>
+              <input name="phone" required type="tel" pattern="[0-9+\\s-]{10,15}" placeholder="10-digit mobile number"
+                class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-2">Order Type *</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="orderType" value="Store Pickup" checked onchange="toggleAddressField(false)" class="peer hidden" />
+                  <div class="p-3 rounded-xl border border-white/15 peer-checked:border-gold peer-checked:bg-gold/10 text-center text-xs">
+                    <span class="block font-semibold text-ivory">Store Pickup</span>
+                    <span class="text-[10px] text-muted">Reserve &amp; Try</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="orderType" value="Home Delivery" onchange="toggleAddressField(true)" class="peer hidden" />
+                  <div class="p-3 rounded-xl border border-white/15 peer-checked:border-gold peer-checked:bg-gold/10 text-center text-xs">
+                    <span class="block font-semibold text-ivory">Home Delivery</span>
+                    <span class="text-[10px] text-muted">Local Delivery</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div id="addressWrap" class="hidden">
+              <label class="block text-xs text-muted mb-1">Delivery Address *</label>
+              <textarea name="address" rows="2" placeholder="House no., street, landmark, city"
+                class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold"></textarea>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/10 flex items-center justify-between text-sm">
+              <span class="text-muted">Order Total (${state.bag.reduce((s,i)=>s+i.qty,0)} items)</span>
+              <span class="font-bold text-gold">${formatINR(total)}</span>
+            </div>
+
+            <button id="submitOrderBtn" type="submit"
+              class="w-full py-3.5 rounded-xl bg-ivory text-obsidian text-xs font-semibold tracking-[0.2em] uppercase hover:bg-gold transition">
+              Confirm &amp; Book Order
+            </button>
+          </form>
+        `;
+
+        $('checkoutForm').addEventListener('submit', handleOrderSubmit);
+        return;
+    }
+
+
+footer.classList.remove('hidden');
+      $('bagTotal').textContent = formatINR(getBagTotal());
+
+      body.innerHTML = state.bag.map((item) => {
+        const fallback = getFallbackImage(item.name);
+        return `
+          <div class="flex gap-3.5 p-3 rounded-xl bg-obsidian/60 border border-white/10">
+            <img src="${escapeHtml(item.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}';"
+              class="w-16 h-20 object-cover rounded-lg bg-surface shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] text-muted uppercase">${escapeHtml(item.sku)} • Size ${escapeHtml(item.size)}</p>
+              <h5 class="text-sm font-medium text-ivory truncate">${escapeHtml(item.name)}</h5>
+              <p class="text-sm font-semibold text-gold mt-1">${formatINR(item.price)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateBagQty('${escapeHtml(item.key)}', -1)" class="w-6 h-6 rounded border border-white/15 text-xs hover:border-gold">−</button>
+                <span class="text-xs font-medium w-5 text-center">${item.qty}</span>
+                <button onclick="updateBagQty('${escapeHtml(item.key)}', 1)" class="w-6 h-6 rounded border border-white/15 text-xs hover:border-gold">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleAddressField = function(show) {
+      const wrap = $('addressWrap');
+      const input = wrap.querySelector('textarea');
+      if (show) {
+        wrap.classList.remove('hidden');
+        input.required = true;
+      } else {
+        wrap.classList.add('hidden');
+        input.required = false;
+      }
+    };
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      const btn = $('submitOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'Booking Order...';
+
+      const fd = new FormData(e.target);
+      const orderId = 'RTM-' + Math.floor(1000 + Math.random() * 9000);
+      const itemsSummary = state.bag.map((i) => `${i.name} [${i.sku}] (Size: ${i.size}) x${i.qty}`).join(' | ');
+      const total = getBagTotal();
+
+      const payload = {
+        orderId,
+        customerName: fd.get('customerName').trim(),
+        phone: fd.get('phone').trim(),
+        orderType: fd.get('orderType'),
+        address: (fd.get('address') || 'In-Store Pickup').trim(),
+        itemsSummary,
+        total
+      };
+
+      try {
+        await fetch(CONFIG.API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error('Order sync note:', err);
+      }
+
+      const waMsg =
+        `*NEW ORDER — RITAM MENSWEAR*\n` +
+        `Order ID: ${payload.orderId}\n` +
+        `Customer: ${payload.customerName}\n` +
+        `Phone: ${payload.phone}\n` +
+        `Type: ${payload.orderType}\n` +
+        (payload.orderType === 'Home Delivery' ? `Address: ${payload.address}\n` : '') +
+        `\n*Items:*\n` +
+        state.bag.map((i) => `• ${i.name} (${i.sku}) | Size ${i.size} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n') +
+        `\n\n*Total: ${formatINR(payload.total)}*`;
+
+      state.lastOrder = { ...payload, waLink: getWhatsappUrl(waMsg) };
+      state.bag = [];
+      saveBag();
+      renderBagDrawer();
+                     }
+
+// Event Listeners
+    ['desktopSearch', 'mobileSearch'].forEach((id) => {
+      $(id).addEventListener('input', (e) => {
+        state.search = e.target.value;
+        $('desktopSearch').value = state.search;
+        $('mobileSearch').value = state.search;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.tag-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tag = btn.dataset.tag;
+        document.querySelectorAll('.tag-btn').forEach((b) => {
+          b.className = 'tag-btn px-3 py-1.5 text-xs rounded-full border border-white/15 text-muted hover:text-ivory transition';
+        });
+        btn.className = 'tag-btn px-3 py-1.5 text-xs rounded-full border border-gold bg-gold/15 text-gold transition';
+        applyFilters();
+      });
+    });
+
+    $('inStockOnly').addEventListener('change', (e) => { state.inStockOnly = e.target.checked; applyFilters(); });
+    $('sizeFilter').addEventListener('change', (e) => { state.size = e.target.value; applyFilters(); });
+    $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; applyFilters(); });
+    $('refreshBtn').addEventListener('click', fetchProducts);
+    $('resetFiltersBtn').addEventListener('click', () => {
+      state.category = 'All'; state.tag = 'All'; state.size = 'All'; state.search = ''; state.inStockOnly = false;
+      $('desktopSearch').value = ''; $('mobileSearch').value = ''; $('sizeFilter').value = 'All'; $('inStockOnly').checked = false;
+      document.querySelectorAll('.tag-btn').forEach((b, i) => {
+        b.className = i === 0
+          ? 'tag-btn px-3 py-1.5 text-xs rounded-full border border-gold bg-gold/15 text-gold transition'
+          : 'tag-btn px-3 py-1.5 text-xs rounded-full border border-white/15 text-muted hover:text-ivory transition';
+      });
+      buildCategories();
+      applyFilters();
+    });
+
+    $('openBagBtn').addEventListener('click', openBagDrawer);
+    $('closeBagBtn').addEventListener('click', closeBagDrawer);
+    $('proceedCheckoutBtn').addEventListener('click', () => { state.checkoutMode = true; renderBagDrawer(); });
+    $('closeProductModal').addEventListener('click', closeProductModal);
+    $('productModal').addEventListener('click', (e) => { if (e.target === $('productModal')) closeProductModal(); });
+    $('bagDrawer').addEventListener('click', (e) => { if (e.target === $('bagDrawer')) closeBagDrawer(); });
+
+    // Start App
+    initStoreMeta();
+    updateBagBadge();
+    fetchProducts();
+  </script>
+</body>
+</html>
+
+      
+    
+    
