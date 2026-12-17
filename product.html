@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Details — RITAM (ऋतम्) Menswear</title>
+  <meta name="description" content="Explore live menswear article details, sizes, fabric specs, and All-India pincode delivery estimates at RITAM Kaithal.">
+  <meta name="theme-color" content="#FF3F6C">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="RITAM Menswear">
+  <meta property="og:title" content="RITAM (ऋतम्) — Modern Menswear">
+  <meta property="og:description" content="Check live size availability, fabric specs &amp; All-India delivery ETA directly from RITAM Kaithal.">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+  <!-- Shared Sticky Header, Search & Top-10 Category Bar -->
+  <div id="site-header"></div>
+
+  <main class="pdp-page">
+    <div class="container">
+      <!-- Dynamic Breadcrumb -->
+      <nav id="pdp-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="shop.html">Menswear</a>
+      </nav>
+
+      <!-- 1. Loading Skeleton (Auto-hides when product loads) -->
+      <div id="pdp-loading" class="pdp-layout" aria-busy="true">
+        <div class="skeleton" style="width:100%;aspect-ratio:3/4;"></div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding-top:8px;">
+          <div class="skeleton" style="height:26px;width:40%;"></div>
+          <div class="skeleton" style="height:20px;width:85%;"></div>
+          <div class="skeleton" style="height:30px;width:55%;margin-top:10px;"></div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <div class="skeleton" style="width:48px;height:48px;border-radius:50%;"></div>
+            <div class="skeleton" style="width:48px;height:48px;border-radius:50%;"></div>
+            <div class="skeleton" style="width:48px;height:48px;border-radius:50%;"></div>
+            <div class="skeleton" style="width:48px;height:48px;border-radius:50%;"></div>
+          </div>
+          <div class="skeleton" style="height:50px;width:100%;margin-top:14px;"></div>
+          <div class="skeleton" style="height:120px;width:100%;margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- 2. Main Product Detail Mount (Populated by js/product.js) -->
+      <div id="pdp-content" class="hidden"></div>
+
+      <!-- 3. Product Not Found State -->
+      <div id="pdp-not-found" class="empty-state hidden" style="margin-top:var(--space-6);">
+        <div class="empty-state-icon">&#128085;</div>
+        <h1 class="empty-state-title">Article Not Found</h1>
+        <p class="empty-state-desc">This item may have been removed or the link is incomplete. Explore our live menswear catalog instead.</p>
+        <a href="shop.html" class="btn btn-primary">Browse All Articles</a>
+      </div>
+    </div>
+
+    <!-- 4. Similar Products Section -->
+    <section id="pdp-similar-section" class="section hidden" style="border-top:1px solid var(--color-border);margin-top:var(--space-10);" aria-labelledby="heading-similar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="heading-similar" class="section-title">Similar Products</h2>
+            <p class="section-subtitle">More styles matching this category &amp; silhouette</p>
+          </div>
+          <a href="shop.html" class="section-link">View All &rarr;</a>
+        </div>
+        <div id="pdp-similar-grid" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bottom CTA Bar (Myntra Style: WISHLIST | ADD TO BAG) -->
+  <div id="pdp-mobile-bar" class="pdp-mobile-bar hidden" role="region" aria-label="Product actions">
+    <button type="button" id="mobile-wish-btn" class="btn btn-outline">Wishlist</button>
+    <button type="button" id="mobile-bag-btn" class="btn btn-primary">Add to Bag</button>
+  </div>
+
+  <!-- Size Chart Modal -->
+  <div id="size-chart-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="size-chart-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="size-chart-title" class="modal-title">RITAM Size Guide</h2>
+        <button type="button" id="size-chart-close" class="modal-close" aria-label="Close size chart">&times;</button>
+      </div>
+      <div id="size-chart-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div id="pdp-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Product Image Zoom">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close zoom">&times;</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Zoomed product view">
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">&rsaquo;</button>
+    <div id="lightbox-counter" class="lightbox-counter">1 / 1</div>
+  </div>
+
+  <!-- Shared Multi-Column Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Core Scripts (Strict Load Order) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pincode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
