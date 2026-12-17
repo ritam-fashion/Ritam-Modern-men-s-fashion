@@ -690,3 +690,258 @@
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ============================================================================
+   MYNTRA APP MINIMAL TYPOGRAPHY & SOFT UI POLISH
+   ============================================================================ */
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  letter-spacing: -0.01em;
+}
+
+/* Crisp tabular numbers for all prices */
+body .price-selling,
+body .price-mrp,
+body .price-discount,
+body .pdp-price-selling,
+body .pdp-price-mrp,
+body .pdp-price-off {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Remove loud ALL-CAPS & wide tracking -> Clean minimal Title Case feel */
+body .section-title {
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f222e;
+}
+
+body .section-subtitle {
+  font-size: 12px;
+  color: #7e818c;
+  letter-spacing: 0;
+}
+
+body .section-link {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Soft rounded Myntra App buttons */
+body .btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+body .btn-sm {
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+body .pdp-mobile-bar .btn,
+body .pdp-cta-row .btn {
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Header search & category pills */
+body .announcement-bar {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+body .search-input {
+  background-color: #ffffff;
+  border: 1px solid #d8d9df;
+  font-size: 13px;
+  box-shadow: 0 1px 3px rgba(31, 34, 46, 0.04);
+}
+
+body .category-nav-link,
+body .home-tab-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+body .category-nav-link.active,
+body .home-tab-btn.active {
+  font-weight: 600;
+}
+
+/* Soft rounded Product Cards & Crisp Myntra Hierarchy */
+body .product-media {
+  border-radius: 10px;
+}
+
+body .product-info {
+  padding: 8px 2px 10px;
+  gap: 1px;
+}
+
+body .product-brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f222e;
+  letter-spacing: -0.01em;
+}
+
+body .product-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: #696b79;
+}
+
+body .price-selling {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f222e;
+}
+
+body .price-mrp {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #94969f;
+}
+
+body .price-discount {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+body .badge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* Soft Category & Spotlight Cards (Myntra Home Style) */
+body .category-tile,
+body .spotlight-card {
+  border-radius: 12px;
+  border-color: #ececef;
+}
+
+body .category-tile-name {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+body .spotlight-tag,
+body .spotlight-cta,
+body .promo-strip-link {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body .spotlight-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Hero Banner Cleaner Typography */
+body .hero-title {
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+body .hero-eyebrow {
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+/* PDP Brand, Price, Size & Myntra-Style Rounded Specs Card */
+body .pdp-brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body .pdp-name {
+  font-size: 14px;
+  color: #535766;
+}
+
+body .pdp-price-selling {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+body .size-heading,
+body .pdp-section-heading,
+body .delivery-box-title {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1f222e;
+}
+
+body .size-chart-trigger {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+body .delivery-box {
+  border-radius: 12px;
+  background-color: #ffffff;
+  border-color: #eaeaec;
+}
+
+body .specs-grid {
+  border: 1px solid #eaeaec;
+  border-radius: 14px;
+  padding: 16px;
+  background-color: #ffffff;
+  gap: 14px 16px;
+}
+
+body .spec-cell {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+body .spec-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f222e;
+}
+
+body .spec-value {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #696b79;
+  margin-top: 2px;
+}
+
+/* Footer Minimal Headings */
+body .footer-heading {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 12.5px;
+  font-weight: 700;
+}
