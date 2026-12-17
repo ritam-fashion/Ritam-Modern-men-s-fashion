@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Info, Delivery Zones &amp; Track Order — RITAM (ऋतम्) Menswear</title>
+  <meta name="description" content="Track your RITAM Menswear order live, check All-India pincode delivery charges, or visit our flagship store in Kaithal, Haryana.">
+  <meta name="theme-color" content="#FF3F6C">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RITAM Menswear">
+  <meta property="og:title" content="RITAM Kaithal Store &amp; Live Order Tracking">
+  <meta property="og:description" content="Track your order live, check 5-zone All-India shipping rates, or visit RITAM Kaithal for free in-store trial &amp; pickup.">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    .store-hero {
+      background: linear-gradient(125deg, #282c3f 0%, #1d2030 65%, #3b2434 100%);
+      color: var(--color-white);
+      padding: var(--space-10) 0;
+    }
+
+    .store-hero-title {
+      font-size: 26px;
+      font-weight: var(--fw-extrabold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: var(--space-2) 0;
+    }
+
+    @media (min-width: 768px) {
+      .store-hero-title {
+        font-size: 34px;
+      }
+    }
+
+    .store-hero-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    .store-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .store-grid-2 {
+        grid-template-columns: 1.2fr 1fr;
+        gap: var(--space-8);
+      }
+    }
+
+    .store-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg);
+      padding: var(--space-5);
+    }
+
+    @media (min-width: 768px) {
+      .store-card {
+        padding: var(--space-6);
+      }
+    }
+
+    .store-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .store-card-title {
+      font-size: 15px;
+      font-weight: var(--fw-extrabold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-text-primary);
+    }
+
+    .track-form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 var(--space-4);
+    }
+
+    @media (min-width: 640px) {
+      .track-form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .store-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .store-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-bg-soft);
+    }
+
+    .store-detail-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .store-detail-lbl {
+      font-size: 11px;
+      font-weight: var(--fw-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+    }
+
+    .store-detail-val {
+      font-size: 14px;
+      font-weight: var(--fw-semibold);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+    }
+
+    .zones-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-4);
+    }
+
+    .zones-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .zones-table th,
+    .zones-table td {
+      padding: 11px 12px;
+      border: 1px solid var(--color-border);
+      text-align: left;
+    }
+
+    .zones-table th {
+      background-color: var(--color-bg-soft);
+      font-size: 11px;
+      font-weight: var(--fw-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-primary);
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .policy-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .policy-card {
+      background-color: var(--color-bg-muted);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-5);
+    }
+
+    .policy-title {
+      font-size: 13px;
+      font-weight: var(--fw-extrabold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .policy-desc {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Sticky Header, Search & Top-10 Category Bar -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 1. Store Hero Banner -->
+    <section class="store-hero">
+      <div class="container">
+        <span class="badge badge-accent">RITAM • KAITHAL &amp; PAN-INDIA</span>
+        <h1 class="store-hero-title">Track Your Order &amp; Visit RITAM Store</h1>
+        <p class="store-hero-sub">
+          Check live order status directly from our store dispatch sheet, verify All-India pincode delivery charges, or drop by our Kaithal store for a free in-store trial.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Live Order Tracking + Flagship Store Info -->
+    <section id="track-order" class="section">
+      <div class="container">
+        <div class="store-grid-2">
+          <!-- LEFT: Live Order Tracking Card -->
+          <div class="store-card">
+            <div class="store-card-head">
+              <h2 class="store-card-title">Live Order Tracking</h2>
+              <span class="badge badge-success">Real-Time Sync</span>
+            </div>
+
+            <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:var(--space-4);">
+              Enter your RITAM Order ID and the 10-digit mobile number used at checkout to check live confirmation, dispatch, or courier tracking status.
+            </p>
+
+            <form id="track-order-form">
+              <div class="track-form-row">
+                <div class="form-group">
+                  <label for="track-order-id" class="form-label">Order ID *</label>
+                  <input type="text" id="track-order-id" class="form-control" placeholder="e.g. RTM-261217-4821" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                  <label for="track-phone" class="form-label">Mobile Number *</label>
+                  <input type="tel" id="track-phone" class="form-control" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+                </div>
+              </div>
+              <button type="submit" id="track-submit-btn" class="btn btn-primary btn-block">Track Order</button>
+            </form>
+
+            <!-- Dynamic Order Result Mount -->
+            <div id="track-result-box" class="hidden" style="margin-top:var(--space-5);"></div>
+          </div>
+
+          <!-- RIGHT: Flagship Store Information Card -->
+          <div class="store-card">
+            <div class="store-card-head">
+              <h2 class="store-card-title">RITAM Flagship Store</h2>
+              <span class="badge badge-soft">Free Pickup</span>
+            </div>
+
+            <div class="store-detail-list">
+              <div class="store-detail-item">
+                <span class="store-detail-lbl">Store Address</span>
+                <span id="store-address-text" class="store-detail-val">Kaithal, Haryana 136027</span>
+              </div>
+              <div class="store-detail-item">
+                <span class="store-detail-lbl">Store Timings</span>
+                <span id="store-hours-text" class="store-detail-val">Open Daily: 10:00 AM – 9:00 PM</span>
+              </div>
+              <div class="store-detail-item">
+                <span class="store-detail-lbl">Customer Support &amp; WhatsApp</span>
+                <span id="store-phone-text" class="store-detail-val">+91 70560 78054</span>
+              </div>
+              <div class="store-detail-item">
+                <span class="store-detail-lbl">Email</span>
+                <span id="store-email-text" class="store-detail-val">ritammenswear@gmail.com</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:var(--space-5);">
+              <a id="store-wa-cta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp Us</a>
+              <a id="store-call-cta" href="#" class="btn btn-outline btn-sm">Call Store</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. All-India Pincode Checker & 5-Zone Delivery Guide -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="store-card">
+          <div class="store-card-head">
+            <h2 class="store-card-title">All-India Delivery Zones &amp; Shipping Rates</h2>
+            <span class="badge badge-accent">Free Prepaid <span id="store-free-threshold">₹1,999</span>+</span>
+          </div>
+
+          <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:var(--space-4);">
+            All courier orders are dispatched directly from Kaithal (136027). Shipping is calculated automatically by distance zone and 500g weight slabs — or select <strong>Prepaid UPI on orders ₹1,999+</strong> for FREE delivery across India.
+          </p>
+
+          <!-- Quick Pincode Estimator -->
+          <form id="store-pin-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:460px;">
+            <input type="text" id="store-pin-input" class="form-control" style="flex:1;min-width:180px;" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit Indian pincode">
+            <button type="submit" class="btn btn-dark btn-sm" style="height:42px;">Check ETA</button>
+          </form>
+          <div id="store-pin-result" style="margin-top:var(--space-3);font-size:13px;line-height:1.5;"></div>
+
+          <!-- 5-Zone Rates Table -->
+          <div class="zones-table-wrap">
+            <table class="zones-table">
+              <thead>
+                <tr>
+                  <th>Zone</th>
+                  <th>Coverage</th>
+                  <th>Est. Transit</th>
+                  <th>Base (Up to 500g)</th>
+                  <th>Extra Weight Slab</th>
+                </tr>
+              </thead>
+              <tbody id="delivery-zones-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Store Policies & Customer Trust -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="policy-grid">
+          <div class="policy-card">
+            <h3 class="policy-title">Free Store Reserve &amp; Trial</h3>
+            <p class="policy-desc">
+              Select "Store Pickup" at checkout to hold your size at RITAM Kaithal for up to 24 hours. Try before you pay — zero obligation.
+            </p>
+          </div>
+          <div class="policy-card">
+            <h3 class="policy-title">Easy Size Exchange</h3>
+            <p class="policy-desc">
+              Need a different fit or size? Unused articles with original tags intact are eligible for hassle-free size exchange within 7 days of delivery or purchase.
+            </p>
+          </div>
+          <div class="policy-card">
+            <h3 class="policy-title">Fast UPI Verification</h3>
+            <p class="policy-desc">
+              Prepaid UPI orders save ₹50 COD fee and receive priority same-day dispatch for orders placed before 5:00 PM IST.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Multi-Column Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Core Scripts (Strict Load Order) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pincode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>
