@@ -1,9 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 100" role="img" aria-label="RITAM">
-  <g fill="#282C3F">
-    <path fill-rule="evenodd" d="M4 8 H50 C73 8 84 16 84 29 C84 40.5 74.5 46.8 57 48.5 C74 51 83 59 84 74 L84.5 81 C85 87 87.5 89.5 91 89.5 C93 89.5 94.5 88.2 95.8 86.2 L97.5 87.6 C95 91.5 90.5 93.8 84 93.8 C72 93.8 65 89 63.5 76 L62.5 66 C61.5 55.5 56.5 50.5 45 50.5 H36 V83 C36 87.5 39 89 45 89 H47 V92 H4 V89 H6 C11.5 89 14 87.5 14 83 V17 C14 12.5 11.5 11 6 11 H4 Z M36 11.5 V46.5 H45 C56.5 46.5 61.5 40 61.5 29 C61.5 17.5 56 11.5 44.5 11.5 Z"/>
-    <path d="M104 8 H146 V11 H144 C138.5 11 136 12.5 136 17 V83 C136 87.5 138.5 89 144 89 H146 V92 H104 V89 H106 C111.5 89 114 87.5 114 83 V17 C114 12.5 111.5 11 106 11 H104 Z"/>
-    <path d="M152 8 H228 V35 H225.2 C223 19 216 11.5 204 11.5 H201 V83 C201 87.5 203.5 89 209 89 H211 V92 H169 V89 H171 C176.5 89 179 87.5 179 83 V11.5 H176 C164 11.5 157 19 154.8 35 H152 Z"/>
-    <path fill-rule="evenodd" d="M264 6.5 L301.5 84 C303.5 88 306 89 310 89 H312 V92 H273 V89 H275 C279.5 89 281 87.5 279.3 83.5 L270.1 64.5 H242.7 L234.4 83.5 C232.6 87.5 234.8 89 240 89 H243 V92 H220 V89 H222 C226.5 89 229 87.5 231 83.5 Z M255.7 34.7 L244.2 61 H268.4 Z"/>
-    <path d="M320 8 H353 L373.2 57.4 L389.5 8 H420 V11 H418 C413.5 11 412 12.5 412 17 V83 C412 87.5 413.5 89 418 89 H420 V92 H380 V89 H382 C387.5 89 390 87.5 390 83 V18 L365 93.5 L333.8 18 V83 C333.8 87.5 336.5 89 342 89 H344 V92 H320 V89 H322 C327.5 89 330 87.5 330 83 V17 C330 12.5 327.5 11 322 11 H320 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 120" role="img" aria-label="RITAM">
+  <defs>
+    <linearGradient id="ritam-stem" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#D91B5C"/>
+      <stop offset="45%" stop-color="#F62262"/>
+      <stop offset="100%" stop-color="#FF3B6B"/>
+    </linearGradient>
+    <linearGradient id="ritam-top-pink" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2965"/>
+      <stop offset="100%" stop-color="#FF4769"/>
+    </linearGradient>
+    <linearGradient id="ritam-orange" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E64A00"/>
+      <stop offset="45%" stop-color="#FF6D00"/>
+      <stop offset="100%" stop-color="#FF5500"/>
+    </linearGradient>
+    <linearGradient id="ritam-coral" x1="100%" y1="15%" x2="10%" y2="90%">
+      <stop offset="0%" stop-color="#FF525A"/>
+      <stop offset="52%" stop-color="#FF7F54"/>
+      <stop offset="100%" stop-color="#FFB64D"/>
+    </linearGradient>
+    <linearGradient id="ritam-leg" x1="0%" y1="10%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#C90E5A"/>
+      <stop offset="55%" stop-color="#E60E76"/>
+      <stop offset="100%" stop-color="#F40CA3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Folded Ribbon "R" Icon -->
+  <g>
+    <!-- 1. Top-Right Orange Arch -->
+    <path fill="url(#ritam-orange)" d="M62,8 C78,8 92,15 98,30 L88,39 C75,28 55,28 37,35 C44,23 52,14 62,8 Z"/>
+
+    <!-- 2. Lower-Left Vertical Ribbon Stem -->
+    <path fill="url(#ritam-stem)" d="M14,58 C18,49 26,41 37,35 V86 C37,102 27,112 14,112 Z"/>
+
+    <!-- 3. Upper-Left Pink Arch Fold -->
+    <path fill="url(#ritam-top-pink)" d="M14,62 C14,24 34,8 62,8 C52,14 44,23 37,35 C24,42 17,51 14,62 Z"/>
+
+    <!-- 4. Bottom-Right Magenta Leg -->
+    <path fill="url(#ritam-leg)" d="M58,70 L114,99 C108,108 100,112 92,112 C87,112 82,110 76,106 L47,87 C43,84 43,78 46,74 Z"/>
+
+    <!-- 5. Middle-Right Coral-to-Peach Wrapping Ribbon -->
+    <path fill="url(#ritam-coral)" d="M84,14 C99,22 106,33 105,46 C104,61 90,71 67,74 C54,76 47,79 45,84 C42,76 42,66 47,59 C52,52 62,50 74,47 C84,44 90,38 89,29 C89,23 87,18 84,14 Z"/>
+  </g>
+
+  <!-- "RITAM" Bold Rounded Sans-Serif Wordmark -->
+  <g fill="#25293A">
+    <!-- R -->
+    <path fill-rule="evenodd" d="M150.5,33 H173 C184.5,33 191.5,39.5 191.5,49 C191.5,56.5 186.5,62 178.5,63.8 L191.2,83.5 C192.4,85.4 191.1,87 188.9,87 H182.8 C181.2,87 180.1,86.3 179.3,85 L167.8,65.2 H157.5 V84.5 C157.5,86 156.4,87 155,87 H150.5 C149,87 148,86 148,84.5 V35.5 C148,34 149,33 150.5,33 Z M157.5,41.8 V56.4 H172.2 C178.2,56.4 181.8,53.6 181.8,49.1 C181.8,44.6 178.2,41.8 172.2,41.8 Z"/>
+    <!-- I -->
+    <rect x="209" y="33" width="9.5" height="54" rx="2.5"/>
+    <!-- T -->
+    <rect x="234" y="33" width="46" height="9.2" rx="2.5"/>
+    <rect x="252.2" y="33" width="9.6" height="54" rx="2.5"/>
+    <!-- A -->
+    <path fill-rule="evenodd" d="M313.5,33 H320.5 C322.2,33 323.4,34 324,35.6 L343.6,84.2 C344.3,85.8 343.1,87 341.2,87 H335.4 C333.8,87 332.7,86.1 332.1,84.6 L328.2,74.4 H305.8 L301.9,84.6 C301.3,86.1 300.2,87 298.6,87 H292.8 C290.9,87 289.7,85.8 290.4,84.2 L310,35.6 C310.6,34 311.8,33 313.5,33 Z M317,45.2 L308.7,66.2 H325.3 Z"/>
+    <!-- M -->
+    <path d="M360,84.5 V35.5 C360,34 361,33 362.5,33 H369.5 C371,33 372.2,33.9 372.9,35.3 L391,64.5 L409.1,35.3 C409.8,33.9 411,33 412.5,33 H419.5 C421,33 422,34 422,35.5 V84.5 C422,86 421,87 419.5,87 H414.8 C413.3,87 412.3,86 412.3,84.5 V48.2 L394.8,78.5 C394,79.8 392.7,80.5 391,80.5 C389.3,80.5 388,79.8 387.2,78.5 L369.7,48.2 V84.5 C369.7,86 368.7,87 367.2,87 H362.5 C361,87 360,86 360,84.5 Z"/>
   </g>
 </svg>
