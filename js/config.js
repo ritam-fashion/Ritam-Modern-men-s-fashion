@@ -83,18 +83,18 @@ window.RITAM_CONFIG = {
     }
   },
 
-  // 5. Navigation Settings (Dynamic Top-10 Order-Based Categories)
+    // 5. Navigation Settings (Dynamic Top-10 Order-Based Categories)
   NAV: {
     maxTopCategories: 10,
     fallbackCategories: [
+      'Jackets & Winterwear',
       'Shirts',
-      'T-Shirts',
+      'T-Shirts & Polos',
       'Jeans & Denims',
       'Trousers & Cargos',
-      'Jackets & Winterwear',
-      'Sweaters & Hoodies',
-      'Ethnic / Wedding Wear',
-      'Tracksuits & Co-ords',
+      'Sweatshirts & Hoodies',
+      'Co-ords & Tracksuits',
+      'Ethnic & Wedding',
       'Accessories'
     ]
   },
