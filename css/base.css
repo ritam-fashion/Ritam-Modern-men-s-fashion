@@ -1,5 +1,6 @@
 /* ============================================================================
    RITAM MENSWEAR — BASE RESET, TYPOGRAPHY & UTILITIES (css/base.css)
+   Myntra-Refined Typography Scale, Section Alignment & Mobile Rhythm
    ============================================================================ */
 
 *,
@@ -24,12 +25,19 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: 13.5px;
   font-weight: var(--fw-regular);
-  line-height: 1.5;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
 }
 
 body.body-lock {
@@ -103,8 +111,8 @@ button:disabled {
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--space-4);
-  padding-right: var(--space-4);
+  padding-left: 12px;
+  padding-right: 12px;
 }
 
 @media (min-width: 768px) {
@@ -115,54 +123,86 @@ button:disabled {
 }
 
 .section {
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-8);
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 @media (min-width: 768px) {
   .section {
-    padding-top: var(--space-12);
-    padding-bottom: var(--space-12);
+    padding-top: 36px;
+    padding-bottom: 36px;
   }
 }
 
 .section-header {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 768px) {
+  .section-header {
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-bottom: 20px;
+  }
+}
+
+.section-header > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .section-title {
-  font-size: var(--text-lg);
-  font-weight: var(--fw-bold);
+  font-size: 14px;
+  font-weight: var(--fw-extrabold);
   color: var(--color-text-primary);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.03em;
   line-height: 1.25;
 }
 
 @media (min-width: 768px) {
   .section-title {
-    font-size: var(--text-xl);
+    font-size: 18px;
+    letter-spacing: 0.05em;
   }
 }
 
 .section-subtitle {
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.35;
   color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .section-subtitle {
+    margin-top: 3px;
+    font-size: 12.5px;
+  }
 }
 
 .section-link {
   flex-shrink: 0;
-  font-size: var(--text-xs);
+  white-space: nowrap;
+  padding-top: 2px;
+  font-size: 11px;
   font-weight: var(--fw-bold);
   color: var(--color-accent);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   transition: color var(--ease-fast);
+}
+
+@media (min-width: 768px) {
+  .section-link {
+    padding-top: 0;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
 }
 
 .section-link:hover {
@@ -178,10 +218,17 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-3) 0;
-  font-size: var(--text-xs);
+  gap: 5px;
+  padding: 10px 0;
+  font-size: 11.5px;
   color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .breadcrumb {
+    padding: 12px 0;
+    font-size: 12px;
+  }
 }
 
 .breadcrumb a {
