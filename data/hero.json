@@ -1,0 +1,118 @@
+{
+  "announcementBar": {
+    "enabled": true,
+    "messages": [
+      "FREE Express Delivery on Prepaid Orders above ₹1,999",
+      "All-India Delivery • Live Stock from RITAM Kaithal",
+      "Reserve Online & Try In-Store — Zero Extra Charges"
+    ]
+  },
+  "autoplayMs": 4500,
+  "slides": [
+    {
+      "id": "winter-drop-2026",
+      "active": true,
+      "eyebrow": "WINTER EDIT • NEW DROP",
+      "title": "THE ART OF MODERN LAYERING",
+      "subtitle": "Suede Bombers, Boxy Puffers, Shackets & Heavyweight Winterwear",
+      "offerBadge": "UP TO 40% OFF",
+      "ctaText": "SHOP WINTERWEAR",
+      "ctaLink": "shop.html?category=Jackets+%26+Winterwear",
+      "secondaryCtaText": "NEW ARRIVALS",
+      "secondaryCtaLink": "shop.html?tag=New+Arrival",
+      "desktopImage": "",
+      "mobileImage": "",
+      "bgGradient": "linear-gradient(120deg, #1F2233 0%, #282C3F 55%, #3D2B3D 100%)",
+      "theme": "dark"
+    },
+    {
+      "id": "boxy-shirts-edit",
+      "active": true,
+      "eyebrow": "SIGNATURE SILHOUETTES",
+      "title": "BOXY & OVERSIZED SHIRTS",
+      "subtitle": "Crisp Cotton, Breathable Linen & Everyday Streetwear Fits",
+      "offerBadge": "FLAT ₹200 OFF ON PREPAID",
+      "ctaText": "EXPLORE SHIRTS",
+      "ctaLink": "shop.html?category=Shirts",
+      "secondaryCtaText": "SHOP BOXY FIT",
+      "secondaryCtaLink": "shop.html?fit=Boxy+Fit",
+      "desktopImage": "",
+      "mobileImage": "",
+      "bgGradient": "linear-gradient(120deg, #2C2A29 0%, #4A3F35 60%, #1C1B1A 100%)",
+      "theme": "dark"
+    },
+    {
+      "id": "festive-wedding-edit",
+      "active": true,
+      "eyebrow": "CELEBRATION SEASON",
+      "title": "WEDDING & FESTIVE MENSWEAR",
+      "subtitle": "Tailored Kurtas, Textured Layers & Statement Occasion Wear",
+      "offerBadge": "LIMITED STOCK",
+      "ctaText": "SHOP FESTIVE",
+      "ctaLink": "shop.html?category=Ethnic+%2F+Wedding+Wear",
+      "secondaryCtaText": "VIEW BESTSELLERS",
+      "secondaryCtaLink": "shop.html?tag=Bestseller",
+      "desktopImage": "",
+      "mobileImage": "",
+      "bgGradient": "linear-gradient(120deg, #3A1C26 0%, #5C2234 55%, #24141A 100%)",
+      "theme": "dark"
+    },
+    {
+      "id": "store-reserve-banner",
+      "active": true,
+      "eyebrow": "RITAM • ऋतम् • KAITHAL",
+      "title": "CHECK LIVE STOCK. TRY IN-STORE.",
+      "subtitle": "Browse online, reserve your exact size for free store pickup or get All-India delivery",
+      "offerBadge": "100% LIVE INVENTORY",
+      "ctaText": "BROWSE ALL ARTICLES",
+      "ctaLink": "shop.html",
+      "secondaryCtaText": "STORE DETAILS",
+      "secondaryCtaLink": "store.html",
+      "desktopImage": "",
+      "mobileImage": "",
+      "bgGradient": "linear-gradient(120deg, #141724 0%, #282C3F 50%, #FF3F6C 140%)",
+      "theme": "dark"
+    }
+  ],
+  "promoStrip": {
+    "enabled": true,
+    "badge": "UPI BENEFIT",
+    "text": "Pay via UPI (Prepaid) to save ₹50 COD Fee + Get FREE All-India Delivery on orders ₹1,999+",
+    "ctaText": "Shop Now",
+    "ctaLink": "shop.html"
+  },
+  "spotlights": [
+    {
+      "title": "BOXY FIT",
+      "subtitle": "Structured & Relaxed",
+      "tag": "TRENDING",
+      "link": "shop.html?fit=Boxy+Fit",
+      "image": "",
+      "bgColor": "#F4F1EA"
+    },
+    {
+      "title": "OVERSIZED",
+      "subtitle": "Drop-Shoulder Streetwear",
+      "tag": "MOST LOVED",
+      "link": "shop.html?fit=Oversized",
+      "image": "",
+      "bgColor": "#EEF2F6"
+    },
+    {
+      "title": "WINTER LAYERS",
+      "subtitle": "Jackets, Hoodies & Knits",
+      "tag": "SEASON EDIT",
+      "link": "shop.html?category=Jackets+%26+Winterwear",
+      "image": "",
+      "bgColor": "#F6EFEF"
+    },
+    {
+      "title": "RELAXED DENIMS",
+      "subtitle": "Baggy & Straight Fits",
+      "tag": "ESSENTIALS",
+      "link": "shop.html?category=Jeans+%26+Denims",
+      "image": "",
+      "bgColor": "#EDF1F5"
+    }
+  ]
+}
