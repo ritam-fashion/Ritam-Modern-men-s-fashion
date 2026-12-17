@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist — RITAM (ऋतम्) Menswear</title>
+  <meta name="description" content="View your saved RITAM Menswear articles and move them directly to your shopping bag.">
+  <meta name="theme-color" content="#FF3F6C">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Shared Sticky Header, Search & Top-10 Category Bar -->
+  <div id="site-header"></div>
+
+  <main class="section" style="min-height:60vh;">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top:0;">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">My Wishlist</span>
+      </nav>
+
+      <!-- Page Heading -->
+      <div class="section-header" style="margin-top:var(--space-2);">
+        <div>
+          <h1 class="section-title">
+            My Wishlist <span id="wishlist-count-label" class="text-muted" style="font-size:15px;font-weight:500;text-transform:none;"></span>
+          </h1>
+        </div>
+        <a href="shop.html" class="section-link">Continue Shopping &rarr;</a>
+      </div>
+
+      <!-- Saved Items Grid -->
+      <div id="wishlist-grid" class="product-grid"></div>
+
+      <!-- Empty Wishlist State -->
+      <div id="wishlist-empty" class="empty-state hidden">
+        <div class="empty-state-icon">&#9825;</div>
+        <h2 class="empty-state-title">Your Wishlist is Empty</h2>
+        <p class="empty-state-desc">Save your favourite boxy shirts, winter jackets, and denims here so you can move them to your bag anytime.</p>
+        <a href="shop.html" class="btn btn-primary">Explore Menswear</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 1-Tap Size Picker Modal (Move to Bag) -->
+  <div id="wishlist-size-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h2 id="ws-modal-title" class="modal-title">Select Size</h2>
+        <button type="button" id="ws-modal-close" class="modal-close" aria-label="Close size picker">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="ws-modal-item-name" style="font-size:14px;font-weight:600;color:var(--color-text-secondary);margin-bottom:var(--space-4);"></div>
+        <div id="ws-size-circles" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:var(--space-3);"></div>
+        <div id="ws-size-error" class="form-error hidden" style="margin-bottom:var(--space-3);">Please select a size to continue.</div>
+        <button type="button" id="ws-confirm-move" class="btn btn-primary btn-block" style="margin-top:var(--space-2);">Done — Move to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Multi-Column Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Core Scripts (Strict Load Order) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pincode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
