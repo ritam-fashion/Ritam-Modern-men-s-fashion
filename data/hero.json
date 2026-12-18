@@ -29,7 +29,7 @@
     },
     {
       "id": "boxy-shirts-edit",
-      "active": false,
+      "active": true,
       "imageOnly": true,
       "alt": "RITAM Boxy & Oversized Shirts Collection",
       "eyebrow": "",
@@ -65,7 +65,7 @@
     },
     {
       "id": "store-reserve-banner",
-      "active": false,
+      "active": true,
       "imageOnly": true,
       "alt": "RITAM Kaithal — Check Live Stock & Try In-Store",
       "eyebrow": "",
