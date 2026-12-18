@@ -15,39 +15,91 @@
   // 1. HERO CAROUSEL (data/hero.json + Touch Swipe + Autoplay)
   // --------------------------------------------------------------------------
 
-  function renderHero(heroData) {
+    function renderHero(heroData) {
     const mount = document.getElementById('hero-mount');
     if (!mount) return;
 
-    const slides = (heroData.slides || []).filter((s) => s.active !== false);
+    clearInterval(heroTimer);
+
+    const slides = (heroData?.slides || []).filter((s) => {
+      if (!s || s.active === false) return false;
+      const hasImg = Boolean(String(s.mobileImage || s.desktopImage || '').trim());
+      const hasText = Boolean(String(s.title || s.subtitle || '').trim());
+      return hasImg || hasText;
+    });
+
     if (!slides.length) {
       mount.classList.add('hidden');
       return;
     }
 
-    const isMobile = window.innerWidth < 768;
+    mount.classList.remove('hidden');
 
     mount.innerHTML = `
       <div class="hero-viewport" id="hero-viewport">
         <div class="hero-track" id="hero-track">
-          ${slides.map((s) => {
-            const imgSrc = isMobile ? (s.mobileImage || s.desktopImage) : (s.desktopImage || s.mobileImage);
+          ${slides.map((s, idx) => {
+            const mobileImg = String(s.mobileImage || '').trim();
+            const desktopImg = String(s.desktopImage || '').trim();
+            const fallbackImg = mobileImg || desktopImg;
+            const hasDiffDesktop = Boolean(desktopImg && mobileImg && desktopImg !== mobileImg);
+
+            const hasText = Boolean(
+              String(s.eyebrow || '').trim()
+              || String(s.title || '').trim()
+              || String(s.subtitle || '').trim()
+              || String(s.offerBadge || '').trim()
+              || String(s.ctaText || '').trim()
+              || String(s.secondaryCtaText || '').trim()
+            );
+
+            const isImageOnly = Boolean(fallbackImg) && (s.imageOnly === true || !hasText);
+            const imgAlt = s.alt || s.title || 'RITAM Menswear Collection';
+            const linkHref = s.ctaLink || 'shop.html';
+            const loadingAttr = idx === 0 ? 'eager' : 'lazy';
+            const priorityAttr = idx === 0 ? ' fetchpriority="high"' : '';
+
+            // 1. Clean Full-Clickable Image Banner (No Typography, No Dark Scrim)
+            if (isImageOnly) {
+              return `
+                <a href="${UI.escapeHtml(linkHref)}"
+                  class="hero-slide is-image-only"
+                  aria-label="${UI.escapeHtml(imgAlt)}"
+                  style="display:block;min-height:0;padding:0;background:${UI.escapeHtml(s.bgGradient || '#1F2233')};">
+                  ${hasDiffDesktop ? `
+                    <picture class="hero-banner-picture" style="display:block;width:100%;">
+                      <source media="(min-width: 768px)" srcset="${UI.escapeHtml(desktopImg)}">
+                      <img class="hero-banner-img" src="${UI.escapeHtml(mobileImg)}" alt="${UI.escapeHtml(imgAlt)}" loading="${loadingAttr}"${priorityAttr} style="display:block;width:100%;height:auto;">
+                    </picture>` : `
+                    <img class="hero-banner-img" src="${UI.escapeHtml(fallbackImg)}" alt="${UI.escapeHtml(imgAlt)}" loading="${loadingAttr}"${priorityAttr} style="display:block;width:100%;height:auto;">`}
+                </a>`;
+            }
+
+            // 2. Optional Text + Image Slide (Only renders text fields that are actually filled)
             return `
               <div class="hero-slide" style="background:${UI.escapeHtml(s.bgGradient || '#282C3F')};">
-                ${imgSrc ? `<img class="hero-bg-img" src="${UI.escapeHtml(imgSrc)}" alt="${UI.escapeHtml(s.title)}" loading="eager">` : ''}
+                ${fallbackImg ? `
+                  ${hasDiffDesktop ? `
+                    <picture>
+                      <source media="(min-width: 768px)" srcset="${UI.escapeHtml(desktopImg)}">
+                      <img class="hero-bg-img" src="${UI.escapeHtml(mobileImg)}" alt="${UI.escapeHtml(imgAlt)}" loading="${loadingAttr}"${priorityAttr}>
+                    </picture>` : `
+                    <img class="hero-bg-img" src="${UI.escapeHtml(fallbackImg)}" alt="${UI.escapeHtml(imgAlt)}" loading="${loadingAttr}"${priorityAttr}>`}` : ''}
                 <div class="hero-scrim"></div>
                 <div class="container">
                   <div class="hero-content">
-                    <div class="hero-eyebrow">
-                      <span>${UI.escapeHtml(s.eyebrow || 'RITAM EDIT')}</span>
-                      ${s.offerBadge ? `<span class="hero-offer-pill">${UI.escapeHtml(s.offerBadge)}</span>` : ''}
-                    </div>
-                    <h1 class="hero-title">${UI.escapeHtml(s.title)}</h1>
-                    <p class="hero-subtitle">${UI.escapeHtml(s.subtitle || '')}</p>
-                    <div class="hero-actions">
-                      ${s.ctaText ? `<a href="${UI.escapeHtml(s.ctaLink || 'shop.html')}" class="btn btn-primary">${UI.escapeHtml(s.ctaText)}</a>` : ''}
-                      ${s.secondaryCtaText ? `<a href="${UI.escapeHtml(s.secondaryCtaLink || 'shop.html')}" class="btn hero-btn-ghost">${UI.escapeHtml(s.secondaryCtaText)}</a>` : ''}
-                    </div>
+                    ${(s.eyebrow || s.offerBadge) ? `
+                      <div class="hero-eyebrow">
+                        ${s.eyebrow ? `<span>${UI.escapeHtml(s.eyebrow)}</span>` : ''}
+                        ${s.offerBadge ? `<span class="hero-offer-pill">${UI.escapeHtml(s.offerBadge)}</span>` : ''}
+                      </div>` : ''}
+                    ${s.title ? `<h1 class="hero-title">${UI.escapeHtml(s.title)}</h1>` : ''}
+                    ${s.subtitle ? `<p class="hero-subtitle">${UI.escapeHtml(s.subtitle)}</p>` : ''}
+                    ${(s.ctaText || s.secondaryCtaText) ? `
+                      <div class="hero-actions">
+                        ${s.ctaText ? `<a href="${UI.escapeHtml(linkHref)}" class="btn btn-primary">${UI.escapeHtml(s.ctaText)}</a>` : ''}
+                        ${s.secondaryCtaText ? `<a href="${UI.escapeHtml(s.secondaryCtaLink || 'shop.html')}" class="btn hero-btn-ghost">${UI.escapeHtml(s.secondaryCtaText)}</a>` : ''}
+                      </div>` : ''}
                   </div>
                 </div>
               </div>`;
@@ -78,7 +130,9 @@
 
     const startAuto = () => {
       clearInterval(heroTimer);
-      heroTimer = setInterval(() => goTo(current + 1), intervalMs);
+      heroTimer = setInterval(() => {
+        if (!document.hidden) goTo(current + 1);
+      }, intervalMs);
     };
     const stopAuto = () => clearInterval(heroTimer);
 
@@ -89,14 +143,37 @@
     viewport.addEventListener('mouseenter', stopAuto);
     viewport.addEventListener('mouseleave', startAuto);
 
-    // Mobile Touch Swipe Support
+    // Mobile Touch Swipe Support (with accidental-click & vertical-scroll protection)
     let startX = 0;
-    viewport.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+    let startY = 0;
+    let didSwipe = false;
+
+    viewport.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      didSwipe = false;
+      stopAuto();
+    }, { passive: true });
+
     viewport.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].clientX - startX;
-      if (Math.abs(diff) > 45) goTo(diff < 0 ? current + 1 : current - 1);
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const diffX = e.changedTouches[0].clientX - startX;
+      const diffY = e.changedTouches[0].clientY - startY;
+      if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+        didSwipe = true;
+        goTo(diffX < 0 ? current + 1 : current - 1);
+        setTimeout(() => { didSwipe = false; }, 350);
+      }
       startAuto();
     }, { passive: true });
+
+    track.addEventListener('click', (e) => {
+      if (didSwipe) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
 
     startAuto();
   }
@@ -124,13 +201,16 @@
       <a href="${UI.escapeHtml(item.link || 'shop.html')}" class="spotlight-card" style="background-color:${UI.escapeHtml(item.bgColor || '#F5F5F6')};">
         ${item.image ? `<img class="spotlight-card-bg" src="${UI.escapeHtml(item.image)}" alt="${UI.escapeHtml(item.title)}" loading="lazy">` : ''}
         <div class="spotlight-card-inner">
-          <div class="spotlight-tag">${UI.escapeHtml(item.tag || 'CURATED')}</div>
-          <div class="spotlight-title">${UI.escapeHtml(item.title)}</div>
-          <div class="spotlight-sub">${UI.escapeHtml(item.subtitle || '')}</div>
+          ${item.tag ? `<div class="spotlight-tag">${UI.escapeHtml(item.tag)}</div>` : ''}
+          <div class="spotlight-title">${UI.escapeHtml(item.title || '')}</div>
+          ${item.subtitle ? `<div class="spotlight-sub">${UI.escapeHtml(item.subtitle)}</div>` : ''}
         </div>
         <div class="spotlight-cta">Explore Now &rarr;</div>
       </a>`).join('');
   }
+
+    
+        
 
   // --------------------------------------------------------------------------
   // 2. TOP-10 ORDER-RANKED CATEGORIES GRID
