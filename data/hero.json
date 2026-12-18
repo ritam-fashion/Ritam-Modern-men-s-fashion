@@ -22,7 +22,7 @@
       "ctaLink": "shop.html?category=Jackets+%26+Winterwear",
       "secondaryCtaText": "",
       "secondaryCtaLink": "",
-      "desktopImage": "assets/hero-slide/image-1.webp",
+      "desktopImage": "",
       "mobileImage": "assets/hero-slide/image-1.webp",
       "bgGradient": "#1F2233",
       "theme": "dark"
@@ -41,7 +41,7 @@
       "secondaryCtaText": "",
       "secondaryCtaLink": "",
       "desktopImage": "",
-      "mobileImage": "",
+      "mobileImage": "assets/hero-slide/image-2.webp",
       "bgGradient": "#2C2A29",
       "theme": "dark"
     },
@@ -58,8 +58,8 @@
       "ctaLink": "shop.html?category=Ethnic+%26+Wedding",
       "secondaryCtaText": "",
       "secondaryCtaLink": "",
-      "desktopImage": "assets/hero-slide-data/image-2.webp",
-      "mobileImage": "assets/hero-slide-data/image-2.webp",
+      "desktopImage": "",
+      "mobileImage": "assets/hero-slide/image-3.webp",
       "bgGradient": "#3A1C26",
       "theme": "dark"
     },
@@ -77,7 +77,7 @@
       "secondaryCtaText": "",
       "secondaryCtaLink": "",
       "desktopImage": "",
-      "mobileImage": "",
+      "mobileImage": "assets/hero-slide/image-4.webp",
       "bgGradient": "#141724",
       "theme": "dark"
     }
